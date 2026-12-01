@@ -1,27 +1,1921 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SpensatisApp</title>
-  <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-  </style>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--b1:#0d47a1;--b2:#1565c0;--bg:#f2f6fc}
+body{background:var(--bg);font-family:'Segoe UI',Tahoma,sans-serif;color:#243b53}
+.hidden{display:none!important}
+/* LOGIN */
+#loginSection{min-height:100vh;display:flex}
+.l-left{flex:1.1;background:linear-gradient(135deg,#0d47a1,#1976d2 60%,#42a5f5);color:#fff;padding:50px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.l-left:before,.l-left:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.l-left:before{width:380px;height:380px;right:-120px;top:-100px}.l-left:after{width:260px;height:260px;left:-80px;bottom:-80px}
+.l-left .logo{font-size:64px}.l-left h1{font-weight:800;font-size:34px}
+.l-left .pill{background:rgba(255,255,255,.15);border-radius:20px;padding:6px 14px;margin:4px 4px 0 0;display:inline-block;font-size:13px}
+.l-right{flex:1;display:flex;align-items:center;justify-content:center;padding:30px;background:#fff}
+.l-box{width:100%;max-width:380px}
+.l-box .form-control{padding:12px;border-radius:10px}
+.btn-main{background:linear-gradient(90deg,#1565c0,#1e88e5);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600}
+.btn-main:hover{color:#fff;filter:brightness(1.08)}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(max-width:768px){.l-left{display:none}}
+/* APP */
+#side{position:fixed;left:0;top:0;bottom:0;width:230px;background:linear-gradient(180deg,#0d47a1,#0a2f6b);color:#fff;display:flex;flex-direction:column;z-index:20;transition:.25s}
+#side .brand{padding:18px 16px;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.2}
+#side .brand b{display:block;font-size:15px}
+.nv{display:flex;gap:10px;align-items:center;padding:11px 16px;margin:3px 10px;border-radius:10px;color:#dbe8ff;text-decoration:none;cursor:pointer;font-size:14px}
+.nv:hover{background:rgba(255,255,255,.12);color:#fff}.nv.active{background:#1e88e5;color:#fff;font-weight:600}
+.side-foot{margin-top:auto;padding:14px;background:rgba(0,0,0,.2);display:flex;gap:10px;align-items:center;font-size:13px}
+#main{margin-left:230px;padding:16px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.av{width:42px;height:42px;border-radius:50%;background:#1e88e5;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.av.sm{width:30px;height:30px;font-size:12px}
+.clock{background:#e3eefc;border-radius:12px;padding:8px 14px;font-size:13px}.clock b{font-size:17px;display:block}
+.ib{background:#fff;border:0;border-radius:12px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative}
+.ib .bd{position:absolute;top:-4px;right:-4px;background:#e53935;color:#fff;font-size:11px;border-radius:10px;padding:0 6px}
+.kpi{border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;height:100%;cursor:pointer;transition:.2s;border:1px solid rgba(0,0,0,.04)}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.1)}
+.kpi .ic{width:50px;height:50px;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.kpi small{color:#555}.kpi .n{font-size:28px;font-weight:800;line-height:1}
+.k1{background:#e8f0ff}.k1 .ic{background:#4f6df5}.k2{background:#e4f7ec}.k2 .ic{background:#2e9e5b}
+.k3{background:#fff3df}.k3 .ic{background:#f59f1b}.k4{background:#ffe8e8}.k4 .ic{background:#e53935}.k5{background:#f1e8ff}.k5 .ic{background:#8e44ec}
+.pn{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);height:100%}
+.pn h6{font-weight:700;margin-bottom:8px}
+.lnk{font-size:12px;color:#1565c0;cursor:pointer;text-decoration:none}
+.bdg{padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.sH{background:#c8e6c9;color:#1b5e20}.sI{background:#bbdefb;color:#0d47a1}.sS{background:#ffe0b2;color:#e65100}
+.sDL{background:#e1bee7;color:#4a148c}.sCuti{background:#cfd8dc;color:#37474f}.sA{background:#ffcdd2;color:#b71c1c}.s-{background:#eee;color:#777}
+.act{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #eef1f6;font-size:12.5px}
+.rep{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13.5px}
+.rep:hover{background:#eef4ff}
+.tabs-s button{border:0;background:#eef2f8;border-radius:18px;padding:5px 16px;margin-right:4px;font-size:13px}
+.tabs-s button.on{background:var(--b1);color:#fff}
+.grid-wrap{overflow:auto;max-height:68vh;border:1px solid #dee2e6;border-radius:8px}
+table.g{border-collapse:collapse;font-size:var(--gf,14px);white-space:nowrap;background:#fff;width:100%;table-layout:fixed;min-width:calc(var(--gf,14px)*107)}
+table.g th,table.g td{border:1px solid #c5ccd6;padding:.45em .35em;text-align:center}
+table.g .s{min-width:2em;padding:.1em .3em}
+table.g td.gp{white-space:normal;text-align:left;font-size:.92em;line-height:1.25}
+table.g th:nth-child(4),table.g td.gp{min-width:220px;width:18%;white-space:normal;overflow-wrap:anywhere}
+table.g td,table.g th{overflow:hidden}
+table.g thead th{position:sticky;top:0;z-index:2}
+.th7{background:#21da75}.th8{background:#ffd54f}.th9{background:#e53935;color:#fff}.thx{background:#e3eefc}
+.hari{background:#4dd0e1;font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg)}
+.k{font-weight:700;color:#555}.s{font-weight:700;border-radius:3px;min-width:22px;display:inline-block}.dim{opacity:.15}
+.cell{cursor:pointer}.cell:hover{outline:2px solid #1e88e5}
+.ov{position:fixed;inset:0;background:rgba(10,30,60,.5);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+.ov .box{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:85vh;overflow:auto;padding:18px}
+@media(max-width:900px){#side{transform:translateX(-100%)}#side.open{transform:none}#main{margin-left:0}#menuBtn{display:inline-block}}
+
+/* ===== MOTION & INTERAKSI ===== */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideR{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes grad{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes floaty{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:.7}100%{transform:translateY(-110vh) scale(1.4);opacity:0}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes popk{0%{transform:scale(.8)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes okp{0%{transform:scale(0);opacity:0}50%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+.l-left{background:linear-gradient(120deg,#0d47a1,#1976d2,#42a5f5,#0d47a1);background-size:300% 300%;animation:grad 12s ease infinite}
+.l-left .logo{animation:bounce 3s ease-in-out infinite;display:inline-block}
+.l-left h1,.l-left p,.l-left>div{animation:up .8s both}.l-left p{animation-delay:.15s}.l-left>div:last-child{animation-delay:.3s}
+.bub{position:absolute;bottom:-80px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.18);animation:floaty var(--t) linear infinite;animation-delay:var(--d);pointer-events:none}
+.pill{transition:.2s}.pill:hover{background:rgba(255,255,255,.3);transform:translateY(-3px)}
+.l-box>*{opacity:0;animation:up .6s both}
+.l-box>*:nth-child(1){animation-delay:.1s}.l-box>*:nth-child(2){animation-delay:.2s}.l-box>*:nth-child(3){animation-delay:.3s}.l-box>*:nth-child(4){animation-delay:.4s}
+#loginSection{transition:.4s}#loginSection.leave{opacity:0;transform:scale(1.04)}
+.form-control,.form-select{transition:.2s}
+.form-control:focus,.form-select:focus{border-color:#1e88e5;box-shadow:0 0 0 4px rgba(30,136,229,.15);transform:translateY(-1px)}
+.btn-main{position:relative;overflow:hidden;transition:.2s}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(21,101,192,.35)}.btn-main:active{transform:scale(.98)}
+.btn-main:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.btn-main:hover:after{left:130%;transition:.7s}
+#appSection:not(.hidden){animation:fadeIn .5s}
+.nv{animation:slideR .5s both;transition:.2s}.nv:hover{transform:translateX(5px)}
+.nv:nth-of-type(1){animation-delay:.05s}.nv:nth-of-type(2){animation-delay:.12s}.nv:nth-of-type(3){animation-delay:.19s}.nv:nth-of-type(4){animation-delay:.26s}
+.tab:not(.hidden){animation:up .4s both}
+#kpis>div{animation:up .5s both}#kpis>div:nth-child(2){animation-delay:.07s}#kpis>div:nth-child(3){animation-delay:.14s}#kpis>div:nth-child(4){animation-delay:.21s}#kpis>div:nth-child(5){animation-delay:.28s}
+.pn{transition:.2s}.pn:hover{box-shadow:0 8px 22px rgba(13,71,161,.1)}
+#tabInput form>*{animation:up .5s both}
+#stBtns button{transition:.2s;cursor:pointer}#stBtns button:hover{transform:translateY(-3px) scale(1.06)}#stBtns button.pop{animation:popk .35s}
+.okpop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,30,60,.35);pointer-events:none}
+.okpop div{width:120px;height:120px;border-radius:50%;background:#2e9e5b;color:#fff;font-size:70px;display:flex;align-items:center;justify-content:center;animation:okp .5s both;box-shadow:0 10px 30px rgba(46,158,91,.5)}
+/* lebar */
+#main{padding:14px 14px}
+body.collapsed #side{transform:translateX(-100%)}body.collapsed #main{margin-left:0}
+#main{transition:margin .3s}
+#menuBtn{display:inline-block!important}
+/* monitoring interaktif */
+.grid-wrap{max-height:80vh}
+table.g tbody tr:hover td{background:#fffbe0}
+td.cell{transition:.12s}td.cell:hover{transform:scale(1.3);position:relative;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.3);background:#fff}
+td.hlc{background:#fff4c2}th.hlc{filter:brightness(.85)}
+.chipf{cursor:pointer;transition:.15s;user-select:none}.chipf:hover{transform:translateY(-2px)}.chipf.on{outline:2px solid #243b53;transform:scale(1.1)}
+.tabs-s button{transition:.2s}.tabs-s button:hover{background:#d5e4fa}.tabs-s button.on:hover{background:var(--b1)}
+.det{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:14px}.det b{color:#607d8b;font-weight:600}
+
+/* ===== WARNA LOGIN & ISI KEHADIRAN ===== */
+.l-left{background:linear-gradient(120deg,#0d47a1,#6a1b9a,#00838f,#1565c0);background-size:300% 300%}
+.l-right{background:linear-gradient(135deg,#bfdbfe,#ddd6fe,#fbcfe8,#99f6e4,#bfdbfe);background-size:300% 300%;animation:grad 14s ease infinite}
+.l-box{background:rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:30px 28px;box-shadow:0 18px 45px rgba(76,29,149,.22);position:relative;overflow:hidden}
+.l-box:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1565c0,#7b1fa2,#00acc1,#f59f1b)}
+.l-box h3{background:linear-gradient(90deg,#1565c0,#7b1fa2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l-box label{color:#4527a0}
+.l-box .form-control{background:rgba(237,242,255,.9);border:1.5px solid #a9bff0}
+.l-box .btn-outline-secondary{background:#ede7f6;border:1.5px solid #a9bff0;color:#4527a0}
+.l-box .btn-main{background:linear-gradient(90deg,#1565c0,#7b1fa2)}
+#tabInput{background:linear-gradient(160deg,#dbeafe,#ede9fe 50%,#cffafe);border:1px solid #c7d7f5;padding:0!important;overflow:hidden}
+.in-head{background:linear-gradient(90deg,#1565c0,#7b1fa2,#00acc1);background-size:200% 200%;animation:grad 8s ease infinite;color:#fff;padding:18px 20px;font-size:20px;font-weight:700}
+.in-head small{display:block;font-weight:400;font-size:13px;opacity:.9}
+#tabInput>#appAlert{margin:12px 16px 0}
+#tabInput form{padding:16px}
+#tabInput form>*{border-radius:14px;padding:12px;margin-bottom:12px!important;border-left:5px solid var(--c)}
+#tabInput form>.row{margin-left:0;margin-right:0}
+#tabInput form>*:nth-child(1){--c:#1e88e5;background:#bbdefb}
+#tabInput form>*:nth-child(2){--c:#7e57c2;background:#d1c4e9}
+#tabInput form>*:nth-child(3){--c:#00acc1;background:#b2ebf2}
+#tabInput form>*:nth-child(4){--c:#f59f1b;background:#ffe9b3}
+#tabInput form>*:nth-child(5){--c:#ec407a;background:#f8bbd9}
+#tabInput form>.btn{background:linear-gradient(90deg,#00acc1,#1565c0,#7b1fa2);border-left:0;padding:13px;margin-bottom:0!important}
+#tabInput label{font-weight:600;color:#37474f}
+#tabInput .form-control,#tabInput .form-select{background-color:rgba(255,255,255,.92);border:1.5px solid rgba(0,0,0,.12)}
+
+/* ===== TAMPIL PENUH ===== */
+html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
+#appSection,#main{min-height:100vh}
+#main{width:auto}
+#tabInput{max-width:900px;width:100%;margin:0 auto}
+#tabDash,#tabMon,#tabUser,#tabRekap{max-width:none;width:100%}
+
+/* ===== RAPIKAN MONITORING ===== */
+table.g{border:1px solid #90a4ae}
+table.g th,table.g td{border-color:#cfd8dc;padding:.38em .2em}
+table.g tbody tr:nth-child(even) td:not(.hari){background:#f7faff}
+table.g tbody tr:hover td:not(.hari){background:#fff8d6!important}
+td.hlc:not(.hari){background:#fff1b8!important}
+td.cell:hover{transform:none!important;box-shadow:none!important;outline:2px solid #1e88e5;outline-offset:-2px;background:#e3f2fd!important}
+table.g [data-col="8A"],table.g [data-col="9A"],table.g th.th8[colspan],table.g th.th9[colspan]{border-left:2px solid #546e7a}
+table.g tr.ds td{border-top:2px solid #546e7a}
+table.g td.cell .k{font-size:.95em;letter-spacing:.2px}
+table.g .s{font-size:.9em;min-width:1.9em}
+table.g thead th{border-bottom:2px solid #546e7a;font-size:.95em}
+.hari{border-right:2px solid #546e7a!important}
+
+/* ===== ISI KEHADIRAN: SATU WARNA BIRU ===== */
+#tabInput{background:linear-gradient(160deg,#e3f2fd,#bbdefb);border-color:#90caf9}
+.in-head{background:linear-gradient(90deg,#0d47a1,#1976d2,#42a5f5);background-size:200% 200%}
+#tabInput form>*:nth-child(n){--c:#1565c0;background:#cfe6fc}
+#tabInput form>.btn{background:linear-gradient(90deg,#0d47a1,#1976d2)}
+#tabInput label{color:#0d47a1}
+#tabInput .form-control,#tabInput .form-select{border:1.5px solid #90caf9}
+#tabInput .form-control:focus,#tabInput .form-select:focus{border-color:#1565c0;box-shadow:0 0 0 4px rgba(21,101,192,.18)}
+
+/* ===== LOGO SEKOLAH ===== */
+/* ===== TAMPILAN SPREADSHEET EXCEL UNTUK JADWAL ===== */
+#tabJadwal .sheet-toolbar{background:#f3f7fb;border:1px solid #cbd5e1;border-bottom:0;border-radius:7px 7px 0 0;padding:8px 10px}
+#tabJadwal .sheet-wrap{overflow:auto;max-height:68vh;border:1px solid #9aa9b8;border-radius:0 0 7px 7px;background:#fff}
+#tabJadwal table.sheet{border-collapse:separate;border-spacing:0;min-width:980px;width:100%;font:13px "Segoe UI",Arial,sans-serif;color:#263238}
+#tabJadwal table.sheet th,#tabJadwal table.sheet td{border-right:1px solid #d5dce3;border-bottom:1px solid #d5dce3;padding:8px 10px;vertical-align:middle}
+#tabJadwal table.sheet thead tr.letters th{position:sticky;top:0;z-index:4;background:#e8edf2;color:#586574;text-align:center;font-size:11px;font-weight:600;padding:4px}
+#tabJadwal table.sheet thead tr.labels th{position:sticky;top:25px;z-index:3;background:#d9ead3;color:#274e13;text-align:center;font-weight:700;white-space:nowrap;border-top:1px solid #b8c7b0}
+#tabJadwal table.sheet th.rowhead,#tabJadwal table.sheet td.rownum{background:#eef2f5;color:#64748b;text-align:center;width:42px;min-width:42px;font-size:11px}
+#tabJadwal table.sheet tbody tr:nth-child(even) td:not(.rownum){background:#f8fbfd}
+#tabJadwal table.sheet tbody tr:hover td:not(.rownum){background:#fff8d8}
+#tabJadwal table.sheet tbody td{height:39px}
+#tabJadwal table.sheet tbody tr{cursor:pointer}
+#tabJadwal .sheet-hint{font-size:11px;color:#64748b}
+#tabJadwal .sheet-actions{white-space:nowrap;text-align:center}
+#tabJadwal .sheet-actions .btn{font-size:11px;padding:3px 8px}
+
+
+/* Matriks jadwal meniru susunan sheet KBM Excel */
+#tabJadwal .kbm-wrap{max-height:72vh}
+#tabJadwal table.kbm-sheet{min-width:1750px;width:max-content;table-layout:fixed;font-size:12px}
+#tabJadwal table.kbm-sheet th,#tabJadwal table.kbm-sheet td{padding:5px 6px;text-align:center;white-space:nowrap}
+#tabJadwal table.kbm-sheet thead tr.letters th{top:0;background:#d9eaf7;color:#1f2937;height:28px}
+#tabJadwal table.kbm-sheet thead tr.labels th{top:28px;background:#d9ead3;color:#274e13;height:32px}
+#tabJadwal table.kbm-sheet th:nth-child(1),#tabJadwal table.kbm-sheet td.rownum{min-width:38px;width:38px}
+#tabJadwal table.kbm-sheet th:nth-child(2),#tabJadwal table.kbm-sheet td.daycell{min-width:82px;width:82px}
+#tabJadwal table.kbm-sheet th:nth-child(3),#tabJadwal table.kbm-sheet td.timecell{min-width:105px;width:105px}
+#tabJadwal table.kbm-sheet th:nth-child(4),#tabJadwal table.kbm-sheet td.piketcell{min-width:125px;width:125px}
+#tabJadwal table.kbm-sheet th:nth-child(5),#tabJadwal table.kbm-sheet td.hourcell{min-width:52px;width:52px}
+#tabJadwal table.kbm-sheet th:nth-child(n+6):nth-child(-n+29),#tabJadwal table.kbm-sheet td.classcell{min-width:48px;width:48px}
+
+#tabJadwal table.kbm-sheet tbody td{height:34px}
+#tabJadwal table.kbm-sheet td.classcell button{border:0;background:transparent;color:#174ea6;font-weight:700;width:100%;min-height:26px;padding:2px;cursor:pointer}
+#tabJadwal table.kbm-sheet td.classcell button:hover{background:#dbeafe;outline:1px solid #60a5fa}
+#tabJadwal table.kbm-sheet td.classcell button.empty{color:#9ca3af;font-weight:400}
+#tabJadwal table.kbm-sheet td.daycell{font-weight:700;background:#eaf2f8!important}
+#tabJadwal table.kbm-sheet td.piketcell{text-align:left;font-size:11px}
+/* Warna kolom kelas berdasarkan tingkat: VII hijau, VIII kuning, IX merah */
+#tabJadwal table.kbm-sheet thead tr.labels th:nth-child(n+6):nth-child(-n+13),
+#tabJadwal table.kbm-sheet tbody td:nth-child(n+6):nth-child(-n+13){background:#c8e6c9!important;color:#1b5e20}
+#tabJadwal table.kbm-sheet thead tr.labels th:nth-child(n+14):nth-child(-n+21),
+#tabJadwal table.kbm-sheet tbody td:nth-child(n+14):nth-child(-n+21){background:#fff2b3!important;color:#795500}
+#tabJadwal table.kbm-sheet thead tr.labels th:nth-child(n+22):nth-child(-n+29),
+#tabJadwal table.kbm-sheet tbody td:nth-child(n+22):nth-child(-n+29){background:#ffcdd2!important;color:#8e1720}
+#tabJadwal table.kbm-sheet tbody td.classcell button{color:inherit}
+#tabJadwal table.kbm-sheet tbody td.classcell button:hover{filter:brightness(.95);outline:1px solid #64748b}
+
+
+/* Permintaan terbaru: seluruh kolom kelas VII, VIII, dan IX berwarna putih */
+#tabJadwal table.kbm-sheet thead tr.labels th:nth-child(n+6):nth-child(-n+29),
+#tabJadwal table.kbm-sheet tbody td:nth-child(n+6):nth-child(-n+29),
+#tabJadwal table.kbm-sheet tbody tr:hover td:nth-child(n+6):nth-child(-n+29){
+  background:#fff!important;
+  color:#263238!important;
+}
+#tabJadwal table.kbm-sheet tbody td.classcell button{background:transparent!important;color:#263238!important}
+#tabJadwal table.kbm-sheet tbody td.classcell button:hover{background:#f3f4f6!important}
+
+/* ===== LOGIN MODERN BIRU ===== */
+#loginSection{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:24px 16px;background:#050f2b;color:#fff;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;--px:50%;--py:35%;transition:opacity .4s,transform .4s}
+#loginSection.leave{opacity:0;transform:scale(1.04)}
+.lg-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.7;animation:drift 18s ease-in-out infinite alternate}
+.orb.o1{width:540px;height:540px;background:#1d6bff;left:-140px;top:-160px}
+.orb.o2{width:480px;height:480px;background:#06b6d4;right:-120px;bottom:-160px;animation-delay:-6s}
+.orb.o3{width:360px;height:360px;background:#6d5dfc;right:22%;top:8%;opacity:.5;animation-delay:-11s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+.lg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 75%)}
+.lg-spot{position:absolute;inset:0;background:radial-gradient(420px circle at var(--px) var(--py),rgba(125,190,255,.24),transparent 62%);pointer-events:none}
+.dd{position:absolute;left:var(--x);top:var(--y);width:clamp(46px,5vw,64px);height:clamp(46px,5vw,64px);border-radius:18px;display:grid;place-items:center;color:rgba(255,255,255,.8);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transform:translate(calc(var(--mx,0)*var(--d)*-1px),calc(var(--my,0)*var(--d)*-1px));transition:transform .25s ease-out}
+.dd .fl{display:grid;place-items:center;width:55%;height:55%;animation:lgFloat 7s ease-in-out infinite;animation-delay:calc(var(--d)*-.1s)}
+.dd svg{width:100%;height:100%}
+@keyframes lgFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+.lg-wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:center}
+.lg-tilt{width:100%;max-width:410px;transition:transform .2s ease-out;will-change:transform}
+.lg-card{position:relative;text-align:center;padding:34px 30px 24px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28);animation:lgIn .8s cubic-bezier(.2,.8,.2,1) backwards}
+.lg-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.16),transparent 60%)}
+.lg-tilt:hover .lg-card:before{opacity:1}
+@keyframes lgIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.lg-card.shake{animation:sh .4s}
+.lg-badge{width:56px;height:56px;margin:0 auto 12px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#06b6d4);box-shadow:0 10px 26px rgba(59,130,246,.55);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.lg-badge svg{width:28px;height:28px;color:#fff}
+.lg-card:hover .lg-badge{transform:rotate(-8deg) scale(1.08)}
+.lg-greet{margin:0 0 4px;font-size:13px;font-weight:600;color:#7dd3fc}
+.lg-card h1{font-family:'Bricolage Grotesque','Segoe UI',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.4px;margin:0;color:#fff}
+.lg-school{margin:2px 0 0;font-size:14px;font-weight:600;color:#bcd6ff}
+.lg-tag{margin:10px 0 20px;font-size:14px;color:#cfe0ff;min-height:22px}
+.rot{display:inline-block;color:#7dd3fc;font-weight:700;transition:opacity .3s,transform .3s}.rot.out{opacity:0;transform:translateY(-7px)}
+.lg-card form{text-align:left}
+.lg-field{position:relative;margin-bottom:14px}
+.lg-ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#b6cdf5;pointer-events:none;transition:color .2s}
+.lg-ic svg{width:100%;height:100%}
+.lg-field:focus-within .lg-ic{color:#7dd3fc}
+.lg-card .lg-field .form-control{display:block;width:100%;height:56px;box-sizing:border-box;padding:22px 46px 8px 46px;border-radius:14px;font-family:inherit;font-size:15px;color:#fff;caret-color:#fff;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);box-shadow:none;transition:border-color .2s,background .2s,box-shadow .2s;transform:none}
+.lg-card .lg-field .form-control::placeholder{color:transparent}
+.lg-card .lg-field .form-control:focus{background:rgba(255,255,255,.13);border-color:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,.28);color:#fff}
+.lg-card .lg-field .form-control:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 100px #16397f inset;caret-color:#fff}
+.lg-field label{position:absolute;left:46px;top:50%;transform:translateY(-50%);font-size:15px;color:#b6cdf5;pointer-events:none;transition:top .18s,font-size .18s,color .18s}
+.lg-field .form-control:focus+label,.lg-field .form-control:not(:placeholder-shown)+label,.lg-field .form-control:-webkit-autofill+label{top:17px;font-size:11.5px;font-weight:600;color:#7dd3fc}
+.lg-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:#b6cdf5;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.lg-eye svg{width:20px;height:20px}.lg-eye:hover{background:rgba(255,255,255,.12);color:#fff}.lg-eye.on{color:#7dd3fc;background:rgba(125,211,252,.15)}
+.lg-caps{margin:-6px 0 12px;font-size:12px;font-weight:600;color:#fcd34d;background:rgba(245,158,11,.18);border-radius:8px;padding:6px 10px}
+.lg-remember{position:relative;display:flex;align-items:center;gap:10px;margin:2px 0 18px;font-size:13px;color:#cfe0ff;cursor:pointer;user-select:none}
+.lg-remember input{position:absolute;opacity:0;width:1px;height:1px}
+.lg-remember .sw{position:relative;flex:none;width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.2);transition:background .2s}
+.lg-remember .sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.lg-remember input:checked+.sw{background:#38bdf8}.lg-remember input:checked+.sw:after{transform:translateX(16px)}
+.lg-remember input:focus-visible+.sw{outline:3px solid #7dd3fc;outline-offset:2px}
+.lg-card .btn-main{display:block;width:100%;height:54px;border:0;border-radius:14px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#fff;
+  background:linear-gradient(90deg,#2563eb,#06b6d4);box-shadow:0 12px 28px rgba(37,99,235,.5);transition:transform .15s ease-out,box-shadow .2s,filter .2s}
+.lg-card .btn-main:hover{color:#fff;filter:brightness(1.1);box-shadow:0 16px 34px rgba(6,182,212,.45)}
+.lg-card .btn-main:active{transform:scale(.97)!important}
+.lg-card .btn-main:disabled{filter:grayscale(.3) brightness(.9)}
+.rpl{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rpl .6s ease-out forwards;pointer-events:none}
+@keyframes rpl{to{transform:scale(1);opacity:0}}
+.lg-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
+.lg-foot span{font-size:11.5px;font-weight:600;color:#cfe0ff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 11px;transition:transform .2s,background .2s;cursor:default}
+.lg-foot span:hover{transform:translateY(-3px);background:rgba(125,211,252,.22);color:#fff}
+.lg-card .alert{font-size:13px;padding:8px 12px;text-align:left;margin-bottom:12px;color:#fecaca;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4)}
+.lg-clock{margin-top:16px;text-align:center;color:#a9c4f5;font-size:13px}
+.lg-clock b{display:block;font-family:'Bricolage Grotesque','Segoe UI',sans-serif;font-size:24px;color:#fff;letter-spacing:1px}
+.lg-card :focus-visible,.lg-eye:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+@media(max-width:700px){.dd{display:none}.lg-card{padding:28px 20px 20px}.lg-card h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.orb,.dd .fl,.lg-card{animation:none!important}.dd,.lg-tilt{transition:none}}
+
+/* ===== LOGO DI APLIKASI ===== */
+
+/* ===== INTERAKSI TAMBAHAN ===== */
+.nv{position:relative}
+.nv.active:before{content:"";position:absolute;left:-10px;top:20%;bottom:20%;width:4px;border-radius:4px;background:#f5b82e}
+.nv:active{transform:scale(.97)}
+.ib{transition:transform .15s,box-shadow .2s}.ib:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(13,71,161,.18)}.ib:active{transform:scale(.95)}
+.btn{transition:transform .15s,box-shadow .2s,filter .2s}.btn:active{transform:scale(.97)}
+.rep{transition:background .15s,transform .15s,padding .15s}.rep:hover{transform:translateX(4px)}
+.act{transition:background .15s}.act:hover{background:#f4f8ff}
+.bdg{transition:transform .15s}
+.kpi:active{transform:scale(.98)}
+.kpi .ic{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.kpi:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.top h5{font-family:'Bricolage Grotesque','Segoe UI',sans-serif}
+
+
+/* ===== PEMBUAT JADWAL OTOMATIS ===== */
+#tabGen .gen-card{border:1px solid #d5dce3;border-radius:12px;padding:12px;margin-bottom:14px;background:#fff}
+#tabGen .gen-scroll{max-height:42vh;overflow:auto;border:1px solid #e1e6ec;border-radius:8px}
+#tabGen .gen-scroll thead th{position:sticky;top:0;background:#e8f0fb;z-index:2;font-size:12px}
+#tabGen .gen-scroll td,#tabGen .gen-scroll th{padding:3px 6px;vertical-align:middle}
+#tabGen .gen-scroll input.gj{width:58px;text-align:center}
+#tabGen .gen-wrap{overflow:auto;max-height:70vh;border:1px solid #9aa9b8;border-radius:7px;background:#fff}
+#tabGen table.gen-sheet{border-collapse:separate;border-spacing:0;font:12px "Segoe UI",Arial,sans-serif;width:max-content;min-width:100%}
+#tabGen table.gen-sheet th,#tabGen table.gen-sheet td{border-right:1px solid #d5dce3;border-bottom:1px solid #d5dce3;padding:4px 6px;text-align:center;white-space:nowrap;min-width:38px}
+#tabGen table.gen-sheet thead th{position:sticky;top:0;z-index:3;font-weight:700}
+#tabGen table.gen-sheet thead tr:nth-child(2) th{top:27px}
+#tabGen table.gen-sheet tr.ds td{border-top:2px solid #546e7a}
+#tabGen td.dc{font-weight:700;background:#eaf2f8;min-width:76px}
+#tabGen 
+#tabGen .v7{background:#c8e6c9}#tabGen .v8{background:#fff2b3}#tabGen .v9{background:#ffcdd2}
+#tabGen thead .v7{color:#1b5e20}#tabGen thead .v8{color:#795500}#tabGen thead .v9{color:#8e1720}
+#tabGen td.hl{background:#ffd54f!important;outline:2px solid #f57c00;outline-offset:-2px;font-weight:700}
+#tabGen td[data-k]:hover{filter:brightness(.92)}
+</style>
 </head>
 <body>
-  <iframe 
-    src="https://script.google.com/macros/s/AKfycbyPRXGfI4cHMJKo2VsPZKBjhHhC82JjrDSvT1dH4kVHmsEYCkgS4bIIhX_OB46RuAAs/exec" 
-    allow="geolocation; microphone; camera">
-  </iframe>
+
+<!-- LOGIN -->
+<div id="loginSection">
+  <div class="lg-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="lg-grid"></i><i class="lg-spot"></i><span class="dd" style="--x:7%;--y:14%;--d:46"><span class="fl"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c4-2 8-2 12 1 4-3 8-3 12-1v18c-4-2-8-2-12 1-4-3-8-3-12-1z M16 7v18"/></svg></span></span><span class="dd" style="--x:86%;--y:12%;--d:70"><span class="fl"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27l2-7L22 5l5 5L12 25z M19 8l5 5 M7 20l5 5"/></svg></span></span><span class="dd" style="--x:9%;--y:66%;--d:60"><span class="fl"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l14-7 14 7-14 7z M8 15v6c3 3 13 3 16 0v-6 M30 12v8"/></svg></span></span><span class="dd" style="--x:87%;--y:62%;--d:38"><span class="fl"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="1.6"/></svg></span></span><span class="dd" style="--x:22%;--y:84%;--d:80"><span class="fl"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h8 M13 26h6 M16 3a8 8 0 0 0-4 15v4h8v-4a8 8 0 0 0-4-15z"/></svg></span></span><span class="dd" style="--x:74%;--y:83%;--d:52"><span class="fl"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V4l24 24z M4 14h4 M4 20h6 M14 28v-4 M20 28v-6"/></svg></span></span></div>
+  <main class="lg-wrap">
+    <div class="lg-tilt" id="lgTilt">
+      <div class="lg-card" id="lbox">
+        <div class="lg-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z M9 14l2 2 4-4"/></svg></div>
+        <p class="lg-greet" id="lgGreet"></p>
+        <h1>Piket Absensi Guru</h1>
+        <p class="lg-school">SMP Negeri 1 Jetis</p>
+        <p class="lg-tag">Pantau kehadiran guru <span class="rot" id="lgRot">secara langsung</span></p>
+        <div id="loginAlert" class="alert alert-danger hidden" role="alert"></div>
+        <form id="loginForm">
+          <div class="lg-field"><span class="lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+            <input id="username" class="form-control" placeholder=" " autocomplete="username" required><label for="username">Username</label></div>
+          <div class="lg-field"><span class="lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <input type="password" id="password" class="form-control" placeholder=" " autocomplete="current-password" required><label for="password">Password</label>
+            <button type="button" class="lg-eye" id="eye" aria-label="Tampilkan atau sembunyikan password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div id="capsWarn" class="lg-caps hidden">Caps Lock sedang aktif</div>
+          <label class="lg-remember"><input type="checkbox" id="remember"><span class="sw"></span>Ingat username saya</label>
+          <button id="btnLogin" class="btn btn-main w-100">Masuk</button>
+        </form>
+        <div class="lg-foot"><span>Rekap mingguan</span><span>Dashboard langsung</span><span>Unduh laporan</span></div>
+      </div>
+      <div class="lg-clock"><b id="lgTime"></b><span id="lgDate"></span></div>
+    </div>
+  </main>
+</div>
+
+<!-- APP -->
+<div id="appSection" class="hidden">
+  <aside id="side">
+    <div class="brand"><div><b>SMPN 1 Jetis</b>Monitoring Piket Guru</div></div>
+    <a class="nv admin-only hidden" data-tab="tabDash">📊 Dashboard</a>
+    <a class="nv admin-only hidden" data-tab="tabMon">🗓 Monitoring Mingguan</a>
+    <a class="nv admin-only hidden" data-tab="tabRekap">📋 Rekap Kehadiran Guru</a>
+    <a class="nv admin-only hidden" data-tab="tabJadwal">📚 Jadwal Pelajaran</a>
+    <a class="nv admin-only hidden" data-tab="tabGen">🧩 Buat Jadwal Otomatis</a>
+    <a class="nv" data-tab="tabInput">✍️ Isi Kehadiran</a>
+    <a class="nv admin-only hidden" data-tab="tabUser">👥 Pengguna</a>
+    <div class="side-foot"><div class="av" id="avMe"></div><div style="flex:1;line-height:1.2"><b id="namaUser" style="font-size:13px"></b><br><small id="roleBadge" style="opacity:.8"></small></div></div>
+  </aside>
+
+  <div id="main">
+    <div class="top">
+      <div class="d-flex align-items-center gap-2">
+        <button id="menuBtn" class="ib" onclick="toggleSide()">☰</button>
+        <div class="av" id="avTop"></div>
+        <div><h5 class="m-0 fw-bold">Selamat Datang, <span id="hiNama"></span></h5>
+          <small class="text-muted">Pantau, evaluasi, dan dukung kehadiran guru di kelas.</small></div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="clock"><small id="clkDate"></small><b id="clkTime"></b></div>
+        
+        <button class="ib" id="fsBtn" onclick="toggleFS()" title="Layar penuh">⛶</button>
+        <button class="ib" onclick="logout()">⎋ Keluar</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="tabDash" class="tab hidden">
+      <div class="row g-3 mb-3" id="kpis"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-5"><div class="pn"><h6>Aktivitas Kehadiran Minggu Ini</h6><div style="height:230px"><canvas id="cBar"></canvas></div></div></div>
+        <div class="col-lg-3"><div class="pn"><h6>Status Hari Ini</h6><div style="height:190px"><canvas id="cDon"></canvas></div><div id="donLeg" class="small mt-2"></div></div></div>
+        <div class="col-lg-4"><div class="pn"><div class="d-flex justify-content-between"><h6>Aktivitas Terbaru</h6><a class="lnk" onclick="loadAkt()">Muat ulang</a></div><div id="aktv" style="max-height:250px;overflow:auto"></div></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-5"><div class="pn"><div class="d-flex justify-content-between"><h6>Jam Berjalan <span class="bdg sH">● Live</span></h6><small id="slotInfo" class="text-muted"></small></div>
+          <div style="max-height:250px;overflow:auto"><table class="table table-sm small mb-0"><thead><tr><th>Kelas</th><th>Guru Mapel</th><th>Status</th></tr></thead><tbody id="liveBody"></tbody></table></div></div></div>
+        <div class="col-lg-4"><div class="pn"><h6>Tren Kehadiran</h6><div style="height:230px"><canvas id="cLine"></canvas></div></div></div>
+        <div class="col-lg-3"><div class="pn"><h6>Laporan Cepat</h6>
+          <div class="rep" onclick="showLaporan('belum')"><span>🕘 Belum diisi hari ini</span>›</div>
+          <div class="rep" onclick="showLaporan('tidak')"><span>🚫 Guru tidak hadir (minggu ini)</span>›</div>
+          <div class="rep" onclick="showLaporan('kelas')"><span>🏷 Rekap per kelas</span>›</div>
+          <div class="rep" onclick="showLaporan('guru')"><span>👤 Rekap per guru</span>›</div>
+          <div class="d-flex gap-2 mt-2"><button class="btn btn-sm btn-danger flex-fill" onclick="window.print()">PDF</button><button class="btn btn-sm btn-success flex-fill" onclick="unduhCSV()">Excel</button></div></div></div>
+      </div>
+    </div>
+
+    <!-- MONITORING -->
+    <div id="tabMon" class="tab pn hidden">
+      <div class="row g-2 align-items-end mb-2 no-print">
+        <div class="col-md-3"><label class="small">Pilih tanggal (minggu otomatis)</label><input type="date" id="dTgl" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="small">Guru pilihan</label><select id="dGuru" class="form-select form-select-sm"><option value="">-- Semua guru --</option></select></div>
+        <div class="col-md-5 d-flex gap-1"><button class="btn btn-sm btn-outline-secondary" onclick="geser(-7)">«</button>
+          <button class="btn btn-sm btn-primary" onclick="loadMon()">Tampilkan</button><button class="btn btn-sm btn-outline-secondary" onclick="geser(7)">»</button>
+          <span class="ms-auto d-flex gap-1"><button class="btn btn-sm btn-outline-secondary" title="Perkecil" onclick="zoomGrid(-1)">A−</button><button class="btn btn-sm btn-outline-secondary" title="Perbesar" onclick="zoomGrid(1)">A+</button><button class="btn btn-sm btn-success" onclick="unduhCSV(MON)">Excel</button></span></div>
+      </div>
+      <h6 id="mJudul"></h6><div id="mRingkas" class="mb-2 no-print"></div><div id="dayPills" class="tabs-s mb-2 no-print"></div>
+      <div id="mGrid" class="grid-wrap"></div>
+      <div class="small mt-2" id="legend"></div>
+    </div>
+
+    <!-- REKAP KEHADIRAN GURU -->
+    <div id="tabRekap" class="tab pn hidden">
+      <div class="row g-2 align-items-end mb-2 no-print">
+        <div class="col-md-3"><label class="small">Pilih tanggal (minggu otomatis)</label><input type="date" id="rTgl" class="form-control form-control-sm"></div>
+        <div class="col-md-3"><label class="small">Cari guru</label><input id="rCari" class="form-control form-control-sm" placeholder="Ketik nama guru..."></div>
+        <div class="col-md-6 d-flex gap-1 flex-wrap">
+          <button class="btn btn-sm btn-outline-secondary" onclick="geserRekap(-7)">«</button>
+          <button class="btn btn-sm btn-primary" onclick="loadRekap()">Tampilkan</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="geserRekap(7)">»</button>
+          <span class="ms-auto d-flex gap-1"><button class="btn btn-sm btn-danger" onclick="window.print()">PDF</button><button class="btn btn-sm btn-success" onclick="unduhRekap()">Excel</button></span>
+        </div>
+      </div>
+      <h6 id="rJudul"></h6>
+      <div class="small text-muted mb-2" id="rInfo"></div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle" id="rTable">
+          <thead><tr class="table-light"><th>No</th><th>Nama Guru</th><th class="text-center">Jam Mengajar</th>
+            <th class="text-center">H</th><th class="text-center">I</th><th class="text-center">S</th><th class="text-center">DL</th><th class="text-center">Cuti</th><th class="text-center">A</th>
+            <th class="text-center">Belum Diisi</th><th class="text-center">% Hadir</th></tr></thead>
+          <tbody id="rBody"></tbody>
+        </table>
+      </div>
+      <div class="small mt-2">H = Hadir · I = Izin · S = Sakit · DL = Dinas Luar · Cuti · A = Alpa. % Hadir dihitung dari jam yang sudah diisi.</div>
+    </div>
+
+    <!-- KELOLA JADWAL -->
+    <div id="tabJadwal" class="tab pn hidden">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div><h6 class="fs-5 mb-1">📚 Manajemen Jadwal Pelajaran</h6>
+          <div class="small text-muted">Tambah, ubah, dan hapus jadwal yang tersimpan pada database Jadwal.</div></div>
+        <button class="btn btn-main btn-sm" onclick="pilihAksiJadwal()">＋ Tambah / Ubah</button>
+      </div>
+      <div id="jAlert" class="alert hidden"></div>
+      <div class="row g-2 mb-3">
+        <div class="col-sm-6"><label class="form-label small fw-semibold">Filter Hari</label>
+          <select id="jFilterHari" class="form-select form-select-sm"><option value="">Semua Hari</option><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option></select></div>
+        <div class="col-sm-6"><label class="form-label small fw-semibold">Cari guru / piket</label>
+          <input id="jCari" class="form-control form-control-sm" placeholder="Ketik nama guru..."></div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="small text-muted" id="jCount">Memuat jadwal...</span>
+        <button class="btn btn-outline-primary btn-sm" onclick="loadJadwalAdmin()">↻ Muat Ulang</button>
+      </div>
+      <div class="sheet-toolbar d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="small fw-semibold text-secondary">LEMBAR KERJA: <span class="text-success">JADWAL PROSES BELAJAR MENGAJAR</span></div>
+        <div class="sheet-hint">Administrator: klik kode guru atau tanda + untuk mengelola jadwal pelajaran. Perubahan guru piket dilakukan melalui menu terpisah.</div>
+      </div>
+      <div class="sheet-wrap kbm-wrap">
+        <table class="sheet kbm-sheet">
+          <thead>
+            <tr class="letters"><th class="rowhead">#</th><th colspan="4">WAKTU PEMBELAJARAN</th><th colspan="8">VII</th><th colspan="8">VIII</th><th colspan="8">IX</th></tr>
+            <tr class="labels"><th class="rowhead">No.</th><th>HARI</th><th>WAKTU</th><th>GURU PIKET</th><th>Jam Ke</th>
+              <th>7A</th><th>7B</th><th>7C</th><th>7D</th><th>7E</th><th>7F</th><th>7G</th><th>7H</th><th>8A</th><th>8B</th><th>8C</th><th>8D</th><th>8E</th><th>8F</th><th>8G</th><th>8H</th><th>9A</th><th>9B</th><th>9C</th><th>9D</th><th>9E</th><th>9F</th><th>9G</th><th>9H</th></tr>
+          </thead>
+          <tbody id="jBody"><tr><td colspan="29" class="text-center text-muted p-3">Memuat jadwal...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="small text-muted mt-2">Tampilan mengikuti susunan sheet KBM: Hari, Waktu, Jam Ke, kelas VII–IX, dan Guru Piket. Administrator dapat mengubah jadwal dengan memilih sel kelas.</div>
+    </div>
+
+    <!-- PEMBUAT JADWAL OTOMATIS -->
+    <div id="tabGen" class="tab pn hidden">
+      <div class="mb-3"><h6 class="fs-5 mb-1">🧩 Pembuat Jadwal Otomatis (format KBM)</h6>
+        <div class="small text-muted">Menyusun jadwal seperti sheet KBM. Berapa kali sebuah kode guru muncul tiap hari diambil dari Data Guru, guru hanya muncul di kelas yang dipilih (7A–9H), jumlah kemunculan per kolom dibatasi min–maks, dan kode guru tidak akan pernah ganda pada baris (hari + jam) yang sama.</div></div>
+      <div id="gAlert" class="alert hidden"></div>
+
+      <div class="gen-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+          <b>1 · Data Guru: mata pelajaran dan JP per hari</b>
+          <span class="d-flex gap-1 flex-wrap"><button class="btn btn-outline-secondary btn-sm" onclick="genTempel()">📋 Tempel dari Excel</button>
+            <button class="btn btn-outline-primary btn-sm" onclick="genDariJadwal()" title="Isi JP per hari, kelas, dan jam per kelas dari jadwal yang sedang aktif">📥 Ambil dari jadwal aktif</button>
+            <button class="btn btn-outline-primary btn-sm" onclick="loadGen()">↻ Muat ulang</button>
+            <button id="gBtnSimpanGuru" class="btn btn-main btn-sm" onclick="genSimpanGuru()">💾 Simpan ke Data Guru</button></span></div>
+        <div id="gCek" class="mb-1"></div><div id="gSabtuInfo" class="small text-muted mb-2"></div>
+        <div class="gen-scroll"><table class="table table-sm table-striped mb-0"><thead><tr><th>No</th><th>Kode</th><th>Nama Guru</th><th style="min-width:150px">Mata Pelajaran</th><th>Kelas</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th><th>Sabtu</th><th>Jumlah</th></tr></thead><tbody id="gGuruBody"></tbody></table></div>
+      </div>
+
+      <div class="gen-card">
+        <b>2 · Struktur jam dan pengaturan</b>
+        <div class="small text-muted mb-2">Tiap hari: <i>jumlah jam</i> (kiri) dan <i>pembagian sesi antar istirahat</i> (kanan, contoh 3+2+2). Sabtu: jumlah jam otomatis dari data/jadwal aktif (0 = tidak ada pelajaran).</div>
+        <div class="row g-2 mb-2" id="gCfg"></div>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <span class="d-flex gap-1 align-items-center small" title="Berapa kali satu kode guru boleh muncul berturut-turut pada satu kolom kelas dalam sehari">Kemunculan kode per kolom/hari: min <input id="gMin" type="number" min="1" max="4" value="2" class="form-control form-control-sm" style="width:64px"> maks <input id="gMax" type="number" min="1" max="5" value="3" class="form-control form-control-sm" style="width:64px"></span>
+          <span class="d-flex gap-1 align-items-center small">Seed <input id="gSeed" type="number" class="form-control form-control-sm" style="width:100px"><button class="btn btn-outline-secondary btn-sm" onclick="genAcak()" title="Acak seed">🎲</button></span>
+          <button id="gBtnBuat" class="btn btn-main ms-auto" onclick="genBuat()">⚙️ Buat Jadwal</button>
+          <button class="btn btn-outline-primary btn-sm" onclick="genCekAktif()">🔎 Periksa bentrok jadwal aktif</button></div>
+      </div>
+
+      <div id="gHasil"></div>
+    </div>
+
+    <!-- INPUT -->
+    <div id="tabInput" class="tab pn hidden" style="max-width:640px">
+      <div class="in-head">✍️ Isi Kehadiran Guru<small>Pilih tanggal, kelas, dan jam — guru mapel terisi otomatis dari jadwal.</small></div>
+      <div id="appAlert" class="alert hidden"></div>
+      <form id="absensiForm">
+        <div class="row g-2 mb-3">
+          <div class="col-md-6"><label class="form-label">Tanggal</label><input type="date" id="tanggal" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Hari</label><select id="hari" class="form-select" required><option value="">-- Pilih Hari --</option><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option></select></div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-6"><label class="form-label">Kelas</label><select id="kelas" class="form-select" required></select></div>
+          <div class="col-md-6"><label class="form-label">Jam Pelajaran Ke-</label><select id="jamKe" class="form-select" required><option value="">-- Pilih Jam --</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+        </div>
+        <div class="mb-3"><label class="form-label">Guru Mata Pelajaran <span id="infoJadwal" class="small text-primary"></span></label>
+          <select id="guruMapel" class="form-select" required><option value="">Memuat daftar guru...</option></select><div id="infoTerisi" class="small mt-1"></div></div>
+        <div class="mb-3"><label class="form-label">Status Kehadiran</label>
+          <div id="stBtns" class="d-flex flex-wrap gap-2"></div><input type="hidden" id="status" value="H"></div>
+        <div class="mb-3"><label class="form-label">Keterangan / Catatan</label><textarea id="keterangan" class="form-control" rows="2" placeholder="Tugas atau keterangan tambahan..."></textarea></div>
+        <button id="btnSubmit" class="btn btn-main w-100">Simpan Absensi</button>
+      </form>
+    </div>
+
+    <!-- USER -->
+    <div id="tabUser" class="tab pn hidden">
+      <h6 class="fs-5">Kelola Pengguna</h6><div id="uAlert" class="alert hidden"></div>
+      <form id="userForm" class="row g-2 mb-3">
+        <div class="col-md-2"><input id="uUser" class="form-control form-control-sm" placeholder="Username" required></div>
+        <div class="col-md-2"><input id="uPass" class="form-control form-control-sm" placeholder="Password" required></div>
+        <div class="col-md-4"><input id="uNama" class="form-control form-control-sm" placeholder="Nama lengkap + gelar" required></div>
+        <div class="col-md-2"><select id="uRole" class="form-select form-select-sm"><option value="guru">Guru</option><option value="admin">Admin</option></select></div>
+        <div class="col-md-2"><button class="btn btn-sm btn-main w-100">Tambah</button></div>
+      </form>
+      <input id="uCari" class="form-control form-control-sm mb-2" placeholder="🔍 Cari user..." style="max-width:260px">
+      <div style="max-height:58vh;overflow:auto"><table class="table table-sm table-striped"><thead><tr><th>Username</th><th>Nama</th><th>Role</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<div id="okPop" class="okpop hidden"><div>✓</div></div>
+<div id="ov" class="ov hidden" onclick="if(event.target==this)this.classList.add('hidden')"><div class="box" id="ovBox"></div></div>
+
+<script>
+let LIVE=null,T='',ME=null,JADWAL=[],THIS=null,MON=null,CH={};
+const $=id=>document.getElementById(id);
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const ST=['H','I','S','DL','Cuti','A'],STN={H:'Hadir',I:'Izin',S:'Sakit',DL:'Dinas Luar',Cuti:'Cuti',A:'Alpa'};
+const COL={H:'#2e9e5b',I:'#1e88e5',S:'#f59f1b',DL:'#8e44ec',Cuti:'#90a4ae',A:'#e53935'};
+const KELAS=[];['7','8','9'].forEach(t=>'ABCDEFGH'.split('').forEach(c=>KELAS.push(t+c)));
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n).replace(/^(Dra\.|Drs\.)\s*/,'').split(/[\s,]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const fail=e=>alert(e.message||e);
+const isTidak=s=>s&&s!=='H';
+function toast(id,msg,type){const a=$(id);a.className='alert alert-'+type;a.innerText=msg;setTimeout(()=>a.classList.add('hidden'),4000)}
+const bdg=s=>`<span class="bdg s${s||'-'}">${s||'-'}</span>`;
+
+$('kelas').innerHTML='<option value="">-- Pilih Kelas --</option>'+KELAS.map(k=>`<option>${k}</option>`).join('');
+$('tanggal').value=fmt(new Date());$('dTgl').value=fmt(new Date());$('rTgl').value=fmt(new Date());setHari();
+$('legend').innerHTML=ST.map(s=>`<span class="bdg s${s} me-1">${s} ${STN[s]}</span>`).join('');
+$('stBtns').innerHTML=ST.map(s=>`<button type="button" class="bdg s${s} border-0 px-3 py-2" data-s="${s}" style="font-size:13px;opacity:.45">${s} · ${STN[s]}</button>`).join('');
+function pickSt(s){$('status').value=s;document.querySelectorAll('#stBtns button').forEach(b=>{const on=b.dataset.s===s;b.style.opacity=1;b.style.background=on?'#1565c0':'#bbdefb';b.style.color=on?'#fff':'#0d47a1';b.style.outline=on?'2px solid #0d47a1':'none';if(on){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}})}
+document.querySelectorAll('#stBtns button').forEach(b=>b.onclick=()=>pickSt(b.dataset.s));pickSt('H');
+function setHari(){const d=parse($('tanggal').value);$('hari').value=d.getDay()===0?'':HARI[d.getDay()]}
+
+// jam & tanggal live
+setInterval(tick,1000);function tick(){const n=new Date();$('clkDate').innerText=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('clkTime').innerText=n.toLocaleTimeString('id-ID')}tick();
+$('eye').onclick=()=>{const p=$('password');p.type=p.type==='password'?'text':'password'};
+
+// ===== LOGIN =====
+$('loginForm').addEventListener('submit',e=>{
+  e.preventDefault();$('btnLogin').disabled=true;$('btnLogin').innerHTML='<span class="spinner-border spinner-border-sm"></span> Memproses...';
+  const done=()=>{$('btnLogin').disabled=false;$('btnLogin').innerText='Masuk'};
+  const err=m=>{done();toast('loginAlert',m,'danger');$('lbox').classList.remove('shake');void $('lbox').offsetWidth;$('lbox').classList.add('shake')};
+  google.script.run.withSuccessHandler(r=>{
+    if(!r.success)return err(r.message);
+    done();T=r.token;ME=r;$('loginSection').classList.add('leave');setTimeout(masuk,380);
+  }).withFailureHandler(x=>err(x.message)).login($('username').value,$('password').value);
+});
+function masuk(){
+  $('namaUser').innerText=ME.name;$('roleBadge').innerText=ME.role==='admin'?'Administrator':'Guru';$('hiNama').innerText=ME.name;
+  $('avMe').innerText=$('avTop').innerText=ini(ME.name);
+  $('loginSection').classList.add('hidden');$('appSection').classList.remove('hidden');goFS();
+  const adm=ME.role==='admin';
+  if(adm)document.querySelectorAll('.admin-only').forEach(x=>x.classList.remove('hidden'));
+  google.script.run.withSuccessHandler(l=>{
+    $('guruMapel').innerHTML='<option value="">-- Pilih Guru Mapel --</option>'+l.map(g=>`<option>${esc(g)}</option>`).join('');
+    $('dGuru').innerHTML='<option value="">-- Semua guru --</option>'+l.map(g=>`<option>${esc(g)}</option>`).join('');
+  }).withFailureHandler(fail).getListGuru(T);
+  google.script.run.withSuccessHandler(j=>{JADWAL=j;autoGuru();if(adm)tampilLive()}).withFailureHandler(fail).getJadwal(T);
+  cekTerisi();showTab(adm?'tabDash':'tabInput');
+  if(LIVE){clearInterval(LIVE);LIVE=null}
+  if(adm)LIVE=setInterval(()=>{if(T&&!$('tabDash').classList.contains('hidden'))tampilLive()},30000);
+}
+function goFS(){try{const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)e.requestFullscreen().catch(()=>{})}catch(x){}}
+function toggleFS(){
+  if(document.fullscreenElement){document.exitFullscreen();return}
+  const e=document.documentElement;
+  if(!e.requestFullscreen){alert('Browser tidak mendukung layar penuh. Tekan F11.');return}
+  e.requestFullscreen().catch(()=>alert('Layar penuh diblokir di jendela ini. Tekan F11, atau buka link web app langsung di tab baru.'));
+}
+document.addEventListener('fullscreenchange',()=>{$('fsBtn').innerText=document.fullscreenElement?'⛶ Keluar layar penuh':'⛶';setTimeout(()=>window.dispatchEvent(new Event('resize')),200)});
+// Layar penuh otomatis sejak halaman login. Browser mewajibkan sentuhan/klik pengguna,
+// jadi dicoba saat dibuka, lalu diulang pada interaksi pertama (sentuh/klik/tombol apa saja).
+(function autoFS(){
+  goFS();
+  const ev=['pointerdown','touchend','click','keydown'];
+  function once(){if(document.fullscreenElement){off();return}goFS();setTimeout(()=>{if(document.fullscreenElement)off()},400)}
+  function off(){ev.forEach(e=>document.removeEventListener(e,once,true))}
+  ev.forEach(e=>document.addEventListener(e,once,true));
+})();
+function showOk(){$('okPop').classList.remove('hidden');setTimeout(()=>$('okPop').classList.add('hidden'),1100)}
+function logout(){
+  try{google.script.run.withFailureHandler(()=>{}).logout(T)}catch(e){}
+  if(typeof LIVE!=='undefined'&&LIVE){clearInterval(LIVE);LIVE=null}
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  T='';ME=null;JADWAL=[];THIS=null;MON=null;
+  Object.keys(CH).forEach(k=>{try{CH[k].destroy()}catch(e){}delete CH[k]});
+  document.querySelectorAll('.admin-only').forEach(x=>x.classList.add('hidden'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
+  $('ov').classList.add('hidden');
+  $('appSection').classList.add('hidden');
+  $('password').value='';$('loginAlert').classList.add('hidden');
+  $('btnLogin').disabled=false;$('btnLogin').innerText='Masuk';
+  const L=$('loginSection');L.classList.remove('hidden','leave');
+  window.scrollTo(0,0);
+  setTimeout(()=>{try{$($('username').value?'password':'username').focus()}catch(e){}},50);
+}
+
+function toggleSide(){if(innerWidth<=900)$('side').classList.toggle('open');else{document.body.classList.toggle('collapsed');setTimeout(()=>window.dispatchEvent(new Event('resize')),320)}}
+// ===== NAV =====
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));$(id).classList.remove('hidden');
+  document.querySelectorAll('.nv').forEach(a=>a.classList.toggle('active',a.dataset.tab===id));
+  $('side').classList.remove('open');
+  if(id==='tabDash')loadDash();if(id==='tabMon')loadMon();if(id==='tabRekap')loadRekap();if(id==='tabUser')loadUsers();if(id==='tabJadwal')loadJadwalAdmin();if(id==='tabGen'&&window.loadGen)loadGen();
+}
+document.querySelectorAll('.nv').forEach(a=>a.onclick=()=>showTab(a.dataset.tab));
+
+// ===== FORM =====
+$('tanggal').addEventListener('change',()=>{setHari();autoGuru();cekTerisi()});
+['kelas','jamKe','hari'].forEach(i=>$(i).addEventListener('change',autoGuru));
+['kelas','jamKe'].forEach(i=>$(i).addEventListener('change',tampilTerisi));
+function autoGuru(){const r=JADWAL.find(x=>x.hari===$('hari').value&&x.kelas===$('kelas').value&&x.jam==$('jamKe').value);
+  $('infoJadwal').innerText='';if(r&&r.guru){$('guruMapel').value=r.guru;$('infoJadwal').innerText='(otomatis dari jadwal)'}}
+let terisi={};
+function cekTerisi(){google.script.run.withSuccessHandler(o=>{terisi=o;tampilTerisi()}).getTerisi(T,$('tanggal').value)}
+function tampilTerisi(){const s=terisi[$('kelas').value+'|'+$('jamKe').value];$('infoTerisi').innerHTML=s?`<span class="text-success fw-semibold">Sudah terisi: ${esc(s)} (menyimpan akan memperbarui)</span>`:''}
+$('absensiForm').addEventListener('submit',e=>{
+  e.preventDefault();const b=$('btnSubmit');b.disabled=true;b.innerHTML='<span class="spinner-border spinner-border-sm"></span> Menyimpan...';
+  const f={tanggal:$('tanggal').value,hari:$('hari').value,kelas:$('kelas').value,jamKe:$('jamKe').value,guruMapel:$('guruMapel').value,status:$('status').value,keterangan:$('keterangan').value};
+  const rst=()=>{b.disabled=false;b.innerText='Simpan Absensi'};
+  google.script.run.withSuccessHandler(r=>{rst();toast('appAlert',r.message,r.success?'success':'danger');if(r.success){$('keterangan').value='';pickSt('H');cekTerisi();showOk()}})
+    .withFailureHandler(x=>{rst();toast('appAlert',x.message,'danger')}).simpanAbsensi(T,f);
+});
+
+// ===== DATA MINGGUAN =====
+function senin(s){const d=parse(s),g=d.getDay();d.setDate(d.getDate()-(g===0?6:g-1));return d}
+function ambil(s,cb){google.script.run.withSuccessHandler(cb).withFailureHandler(fail).getDashboard(T,fmt(senin(s)))}
+function geser(n){const d=senin($('dTgl').value);d.setDate(d.getDate()+n);$('dTgl').value=fmt(d);loadMon()}
+function menitWaktu(w){const p=String(w).split('-').map(x=>{const q=x.trim().split('.');return +q[0]*60+(+q[1]||0)});return p}
+
+// ===== DASHBOARD =====
+function loadDash(){ambil(fmt(new Date()),d=>{THIS=d;renderDash();tampilLive()});loadAkt()}
+function renderDash(){
+  const c=THIS.cells,tg=THIS.tanggal,nowD=new Date(),today=fmt(nowD),nowM=nowD.getHours()*60+nowD.getMinutes();
+  const hrs=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const tdy=c.filter(x=>x.tanggal===today&&x.kode);
+  const guruSet={};c.forEach(x=>{if(x.guru)guruSet[x.guru]=1});
+  const cnt={};ST.forEach(s=>cnt[s]=0);tdy.forEach(x=>{if(x.s)cnt[x.s]++});
+  const filled=tdy.filter(x=>x.s).length,belum=tdy.filter(x=>!x.s&&menitWaktu(x.waktu)[1]<=nowM).length;
+  const tidak=ST.filter(s=>s!=='H').reduce((a,s)=>a+cnt[s],0);
+  
+  const pct=v=>tdy.length?Math.round(v*100/tdy.length)+'%':'0%';
+  const K=[['k1','👥','Guru Terjadwal',Object.keys(guruSet).length,'pada minggu ini',''],
+    ['k2','✅','Hadir Hari Ini',cnt.H,pct(cnt.H)+' dari '+tdy.length+' jam','hadir'],
+    ['k3','📝','Sudah Diisi',filled,pct(filled)+' dari jam terjadwal',''],
+    ['k4','⚠️','Belum Diisi (lewat)',belum,'jam berlalu tanpa catatan','belum'],
+    ['k5','🚫','Guru Tidak Hadir',tidak,'I/S/DL/Cuti/A hari ini','tidak']];
+  $('kpis').innerHTML=K.map(k=>`<div class="col-6 col-lg"><div class="kpi ${k[0]}" ${k[5]==='belum'?`onclick="showLaporan('belum')"`:k[5]==='tidak'?`onclick="showLaporan('tidak')"`:''}><div class="ic">${k[1]}</div><div><small>${k[2]}</small><div class="n">${k[3]}</div><small>${k[4]}</small></div></div></div>`).join('');countUp();
+  // bar & line per hari
+  const H=[],TD=[],BL=[];hrs.forEach(h=>{const t=tg[h],rows=c.filter(x=>x.tanggal===t&&x.kode);
+    H.push(rows.filter(x=>x.s==='H').length);TD.push(rows.filter(x=>isTidak(x.s)).length);BL.push(t<=today?rows.filter(x=>!x.s).length:0)});
+  mk('cBar','bar',{labels:hrs,datasets:[{label:'Hadir',data:H,backgroundColor:'#2e9e5b'},{label:'Tidak hadir',data:TD,backgroundColor:'#e53935'},{label:'Belum diisi',data:BL,backgroundColor:'#cfd8e3'}]},{scales:{x:{stacked:true},y:{stacked:true}}});
+  mk('cLine','line',{labels:hrs,datasets:[{label:'Hadir',data:H,borderColor:'#2e9e5b',backgroundColor:'rgba(46,158,91,.12)',fill:true,tension:.4},{label:'Tidak hadir',data:TD,borderColor:'#e53935',tension:.4}]},{});
+  const used=ST.filter(s=>cnt[s]>0);
+  mk('cDon','doughnut',{labels:used.map(s=>STN[s]),datasets:[{data:used.length?used.map(s=>cnt[s]):[1],backgroundColor:used.length?used.map(s=>COL[s]):['#e5e9f0']}]},{cutout:'62%',plugins:{legend:{display:false}}});
+  $('donLeg').innerHTML=ST.map(s=>`<div class="d-flex justify-content-between"><span><span style="color:${COL[s]}">●</span> ${STN[s]}</span><b>${cnt[s]}</b></div>`).join('');
+}
+function mk(id,type,data,opt){if(CH[id])CH[id].destroy();
+  const o=Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}}},opt);
+  if(opt.plugins)o.plugins=opt.plugins;CH[id]=new Chart($(id),{type,data,options:o})}
+function tampilLive(){
+  if(!THIS||!JADWAL.length)return;
+  const n=new Date(),today=fmt(n),h=HARI[n.getDay()],m=n.getHours()*60+n.getMinutes();
+  const slot=THIS.cells.filter(x=>x.tanggal===today&&x.kode&&menitWaktu(x.waktu)[0]<=m&&m<menitWaktu(x.waktu)[1]);
+  if(!slot.length){$('slotInfo').innerText=h==='Minggu'?'Hari libur':'Tidak ada jam berjalan';$('liveBody').innerHTML='<tr><td colspan="3" class="text-muted text-center py-3">Tidak ada pelajaran yang sedang berlangsung.</td></tr>';return}
+  $('slotInfo').innerText='Jam ke-'+slot[0].jam+' · '+slot[0].waktu+' · Piket: '+slot[0].piket;
+  $('liveBody').innerHTML=slot.map(x=>`<tr><td>${x.kelas}</td><td><span class="av sm d-inline-flex me-1">${ini(x.guru)}</span>${esc(x.guru||x.kode)}</td><td>${bdg(x.s)}</td></tr>`).join('');
+}
+function loadAkt(){google.script.run.withSuccessHandler(l=>{
+  $('aktv').innerHTML=l.map(a=>`<div class="act"><span class="av sm">${ini(a.guru)}</span><div style="flex:1"><b>${esc(a.piket)}</b> mencatat ${esc(a.guru)} ${bdg(a.s)}<br><small class="text-muted">Kelas ${a.kelas} · jam ke-${a.ke}</small></div><small class="text-muted">${a.jam}</small></div>`).join('')||'<div class="text-muted">Belum ada aktivitas.</div>'}).withFailureHandler(()=>{}).getAktivitas(T)}
+
+// ===== LAPORAN (popup) =====
+function showLaporan(t){
+  if(!THIS)return;const c=THIS.cells.filter(x=>x.kode),today=fmt(new Date()),nowD=new Date(),nowM=nowD.getHours()*60+nowD.getMinutes();let ttl='',head='',rows='';
+  if(t==='belum'){ttl='Belum diisi hari ini (jam sudah lewat)';head='<th>Jam</th><th>Kelas</th><th>Guru</th><th>Piket</th>';
+    rows=c.filter(x=>x.tanggal===today&&!x.s&&menitWaktu(x.waktu)[1]<=nowM).map(x=>`<tr><td>${x.jam}</td><td>${x.kelas}</td><td>${esc(x.guru)}</td><td>${esc(x.piket)}</td></tr>`).join('')}
+  if(t==='tidak'){ttl='Guru tidak hadir minggu ini';head='<th>Tanggal</th><th>Jam</th><th>Kelas</th><th>Guru</th><th>Status</th><th>Ket</th>';
+    rows=c.filter(x=>isTidak(x.s)).map(x=>`<tr><td>${x.tanggal}</td><td>${x.jam}</td><td>${x.kelas}</td><td>${esc(x.guru)}</td><td>${bdg(x.s)}</td><td>${esc(x.k)}</td></tr>`).join('')}
+  if(t==='kelas'){ttl='Rekap per kelas (minggu ini)';head='<th>Kelas</th><th>Terjadwal</th><th>Hadir</th><th>Tidak hadir</th><th>Belum</th><th>% Hadir</th>';
+    rows=KELAS.map(k=>{const r=c.filter(x=>x.kelas===k),h=r.filter(x=>x.s==='H').length,td=r.filter(x=>isTidak(x.s)).length,fl=h+td;return `<tr><td>${k}</td><td>${r.length}</td><td>${h}</td><td>${td}</td><td>${r.length-fl}</td><td>${fl?Math.round(h*100/fl):0}%</td></tr>`}).join('')}
+  if(t==='guru'){ttl='Rekap per guru (minggu ini)';head='<th>Guru</th><th>Terjadwal</th><th>H</th><th>I</th><th>S</th><th>DL</th><th>Cuti</th><th>A</th>';
+    const g={};c.forEach(x=>{if(!x.guru)return;(g[x.guru]=g[x.guru]||{n:0,H:0,I:0,S:0,DL:0,Cuti:0,A:0});g[x.guru].n++;if(x.s)g[x.guru][x.s]++});
+    rows=Object.keys(g).sort().map(k=>`<tr><td>${esc(k)}</td><td>${g[k].n}</td>${ST.map(s=>`<td>${g[k][s]}</td>`).join('')}</tr>`).join('')}
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between mb-2"><h6 class="m-0">${ttl}</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+    <table class="table table-sm table-striped small"><thead><tr>${head}</tr></thead><tbody>${rows||'<tr><td colspan="8" class="text-center text-muted">Tidak ada data.</td></tr>'}</tbody></table>`;
+  $('ov').classList.remove('hidden');
+}
+function unduhCSV(d){d=d||THIS;if(!d)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const L=[['Tanggal','Hari','Jam','Waktu','Kelas','Kode','Guru','Piket','Status','Keterangan']];
+  d.cells.forEach(x=>L.push([x.tanggal,x.hari,x.jam,x.waktu,x.kelas,x.kode,x.guru,x.piket,x.s,x.k]));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));
+  a.download='kehadiran_'+Object.values(d.tanggal)[0]+'.csv';a.click()}
+
+// ===== MONITORING MINGGUAN =====
+function loadMon(){$('mGrid').innerHTML='<div class="p-3 text-muted">Memuat...</div>';ambil($('dTgl').value,d=>{MON=d;renderMon()})}
+$('dGuru').addEventListener('change',()=>MON&&renderMon());
+let monDay='Semua',monSt='',gf=14;
+function zoomGrid(n){gf=Math.max(10,Math.min(22,gf+n*2));$('mGrid').style.setProperty('--gf',gf+'px')}
+function renderMon(){
+  const guru=$('dGuru').value,c=MON.cells,tg=MON.tanggal;c.forEach((x,i)=>x._i=i);
+  $('mJudul').innerText='Minggu '+tg.Senin+' s/d '+tg.Sabtu+(guru?' | '+guru:'');
+  const cnt={};ST.forEach(s=>cnt[s]=0);c.forEach(x=>{if(x.kode&&x.s&&(!guru||x.guru===guru))cnt[x.s]++});
+  $('mRingkas').innerHTML=ST.map(s=>`<span class="bdg chipf s${s} me-1 ${monSt===s?'on':''}" data-s="${s}" style="font-size:13px" title="Klik untuk menyorot status ${STN[s]}">${s}: ${cnt[s]}</span>`).join('')+(monSt?'<a class="lnk ms-2" onclick="monSt=\'\';renderMon()">reset sorotan</a>':'');
+  $('dayPills').innerHTML=['Semua','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'].map(d=>`<button class="${monDay===d?'on':''}" data-d="${d}">${d}</button>`).join('');
+  const rows={},order=[];c.forEach(x=>{if(monDay!=='Semua'&&x.hari!==monDay)return;const k=x.hari+'|'+x.jam;if(!rows[k]){rows[k]={x,cells:{}};order.push(k)}rows[k].cells[x.kelas]=x});
+  const hc={};order.forEach(k=>{const h=rows[k].x.hari;hc[h]=(hc[h]||0)+1});
+  let h='<table class="g"><colgroup><col style="width:3%"><col style="width:6%"><col style="width:2.5%"><col style="width:18%;min-width:220px">'+KELAS.map(()=>'<col style="width:2.9375%">').join('')+'</colgroup><thead><tr><th rowspan="2" class="thx">HARI</th><th rowspan="2" class="thx">WAKTU</th><th rowspan="2" class="thx">JAM</th><th rowspan="2" class="thx">GURU PIKET</th>'+['7','8','9'].map(t=>`<th colspan="8" class="th${t}">KELAS ${t}</th>`).join('')+'</tr><tr>'+KELAS.map(k=>`<th class="th${k[0]}" data-col="${k}">${k}</th>`).join('')+'</tr></thead><tbody>';
+  let last='';
+  order.forEach(k=>{const r=rows[k],x=r.x;h+=x.hari!==last?'<tr class="ds">':'<tr>';
+    if(x.hari!==last){h+=`<td class="hari" rowspan="${hc[x.hari]}">${x.hari.toUpperCase()}<br><small>${tg[x.hari].substring(5)}</small></td>`;last=x.hari}
+    h+=`<td>${esc(x.waktu)}</td><td>${x.jam}</td><td class="gp">${esc(x.piket)}</td>`;
+    KELAS.forEach(kl=>{const z=r.cells[kl];if(!z||!z.kode){h+='<td></td>';return}
+      const dim=(guru&&z.guru!==guru)||(monSt&&z.s!==monSt)?' dim':'';
+      h+=`<td class="cell${dim}" data-col="${kl}" data-i="${z._i}"><div class="k">${esc(z.kode)}</div>${z.s?`<span class="s s${z.s}">${z.s}</span>`:'<span class="text-muted">-</span>'}</td>`});
+    h+='</tr>'});
+  $('mGrid').innerHTML=h+'</tbody></table>';
+}
+$('mRingkas').addEventListener('click',e=>{const s=e.target.dataset&&e.target.dataset.s;if(!s)return;monSt=monSt===s?'':s;renderMon()});
+$('dayPills').addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.d;if(!d)return;monDay=d;renderMon()});
+let hlCol='';
+$('mGrid').addEventListener('mouseover',e=>{const td=e.target.closest('td.cell');const col=td?td.dataset.col:'';if(col===hlCol)return;
+  document.querySelectorAll('.hlc').forEach(x=>x.classList.remove('hlc'));hlCol=col;
+  if(col)document.querySelectorAll('[data-col="'+col+'"]').forEach(x=>x.classList.add('hlc'))});
+$('mGrid').addEventListener('mouseleave',()=>{document.querySelectorAll('.hlc').forEach(x=>x.classList.remove('hlc'));hlCol=''});
+$('mGrid').addEventListener('click',e=>{const td=e.target.closest('td.cell');if(!td||!MON)return;const z=MON.cells[+td.dataset.i];
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between mb-3"><h6 class="m-0">Detail Kehadiran · Kelas ${z.kelas}</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+  <div class="d-flex align-items-center gap-3 mb-3"><div class="av" style="width:54px;height:54px">${ini(z.guru||z.kode)}</div><div><b>${esc(z.guru||z.kode)}</b><br>${bdg(z.s)} <small class="text-muted">${z.s?STN[z.s]:'Belum diisi'}</small></div></div>
+  <div class="det"><b>Tanggal</b><span>${z.hari}, ${z.tanggal}</span><b>Jam ke / Waktu</b><span>${z.jam} · ${esc(z.waktu)}</span><b>Kelas</b><span>${z.kelas}</span><b>Guru piket</b><span>${esc(z.piket)}</span><b>Keterangan</b><span>${esc(z.k)||'-'}</span></div>`;
+  $('ov').classList.remove('hidden')});
+
+
+// ===== REKAP KEHADIRAN GURU =====
+let REKAP=null;
+function geserRekap(n){const d=senin($('rTgl').value);d.setDate(d.getDate()+n);$('rTgl').value=fmt(d);loadRekap()}
+function loadRekap(){
+  $('rBody').innerHTML='<tr><td colspan="11" class="text-muted p-3">Memuat...</td></tr>';
+  google.script.run.withSuccessHandler(d=>{REKAP=d;renderRekap()}).withFailureHandler(fail).getRekapGuru(T,fmt(senin($('rTgl').value)));
+}
+function renderRekap(){
+  if(!REKAP)return;
+  const q=$('rCari').value.toLowerCase(),tg=REKAP.tanggal;
+  $('rJudul').innerText='Rekap Kehadiran Guru · Minggu '+tg.Senin+' s/d '+tg.Sabtu;
+  const list=REKAP.rows.filter(r=>r.nama.toLowerCase().includes(q)||r.username.toLowerCase().includes(q));
+  $('rInfo').innerText='Jumlah guru: '+list.length+(q?' (dari '+REKAP.rows.length+')':'');
+  $('rBody').innerHTML=list.map((r,i)=>{
+    const terisi=r.total-r.belum,pct=terisi?Math.round(r.H/terisi*100)+'%':'-';
+    const c=k=>`<td class="text-center">${r[k]?`<span class="bdg s${k}">${r[k]}</span>`:'<span class="text-muted">0</span>'}</td>`;
+    return `<tr><td>${i+1}</td><td><span class="av sm d-inline-flex me-2">${ini(r.nama)}</span>${esc(r.nama)}</td><td class="text-center">${r.total}</td>${ST.map(c).join('')}<td class="text-center">${r.belum}</td><td class="text-center fw-semibold">${pct}</td></tr>`}).join('')
+    ||'<tr><td colspan="11" class="text-muted p-3">Tidak ada data guru.</td></tr>';
+}
+$('rCari').addEventListener('input',renderRekap);
+function unduhRekap(){
+  if(!REKAP)return;
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['No','Username','Nama Guru','Jam Mengajar',...ST,'Belum Diisi','% Hadir']];
+  REKAP.rows.forEach((r,i)=>{const t=r.total-r.belum;rows.push([i+1,r.username,r.nama,r.total,...ST.map(k=>r[k]),r.belum,t?Math.round(r.H/t*100)+'%':'-'])});
+  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rekap-guru-'+REKAP.tanggal.Senin+'.csv';a.click();
+}
+
+// ===== ADMIN: MANAJEMEN JADWAL PELAJARAN =====
+let JADWAL_ADMIN=[];
+function loadJadwalAdmin(){
+  $('jBody').innerHTML='<tr><td colspan="29" class="text-center p-3">Memuat jadwal...</td></tr>';
+  google.script.run.withSuccessHandler(rows=>{
+    JADWAL_ADMIN=rows||[];
+    JADWAL=JADWAL_ADMIN;
+    renderJadwalAdmin();
+    autoGuru();
+  }).withFailureHandler(e=>{
+    $('jBody').innerHTML='<tr><td colspan="29" class="text-danger text-center p-3">'+esc(e.message||e)+'</td></tr>';
+  }).getJadwal(T);
+}
+function renderJadwalAdmin(){
+  const hari=$('jFilterHari').value, q=$('jCari').value.toLowerCase();
+  const classes=KELAS;
+  const dayOrder=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const filtered=JADWAL_ADMIN.filter(x=>(!hari||String(x.hari).toLowerCase()===hari.toLowerCase()));
+  const groups={};
+  filtered.forEach(x=>{
+    const key=[x.hari,x.waktu,x.jam].join('|');
+    if(!groups[key])groups[key]={hari:x.hari,waktu:x.waktu,jam:x.jam,items:{},piket:x.piket||''};
+    groups[key].items[String(x.kelas).toUpperCase()]=x;
+    if(!groups[key].piket&&x.piket)groups[key].piket=x.piket;
+  });
+  let data=Object.values(groups).sort((a,b)=>dayOrder.indexOf(a.hari)-dayOrder.indexOf(b.hari)||
+    String(a.waktu).localeCompare(String(b.waktu))||Number(a.jam||0)-Number(b.jam||0));
+  if(q)data=data.filter(g=>{
+    const txt=[g.hari,g.waktu,g.piket,...Object.values(g.items).flatMap(x=>[x.guru,x.kode,x.kelas])].join(' ').toLowerCase();
+    return txt.includes(q);
+  });
+  $('jCount').innerText=data.length+' baris waktu ditampilkan · '+JADWAL_ADMIN.length+' data kelas tersimpan.';
+  let prevDay='';
+  $('jBody').innerHTML=data.length?data.map((g,i)=>{
+    const showDay=g.hari!==prevDay;prevDay=g.hari;
+    const dayCell=showDay?`<td class="daycell" rowspan="${data.filter(z=>z.hari===g.hari).length}">${esc(g.hari).toUpperCase()}</td>`:'';
+    const cells=classes.map(k=>{
+      const x=g.items[k];
+      if(x)return `<td class="classcell"><button title="${esc(x.guru||x.kode)} · Klik untuk edit" onclick="formJadwal(${x.row})">${esc(x.kode||'-')}</button></td>`;
+      return `<td class="classcell"><button class="empty" title="Tambah jadwal ${esc(k)}" onclick="formJadwalSeed('${encodeURIComponent(JSON.stringify({hari:g.hari,waktu:g.waktu,jam:g.jam,kelas:k,piket:g.piket}))}')" >+</button></td>`;
+    }).join('');
+    return `<tr><td class="rownum">${i+1}</td>${dayCell}<td class="timecell">${esc(g.waktu)}</td><td class="piketcell">${esc(g.piket||'-')}</td><td class="hourcell">${g.jam||''}</td>${cells}</tr>`;
+  }).join(''):'<tr><td colspan="29" class="text-center text-muted p-4">Tidak ada jadwal yang sesuai filter.</td></tr>';
+}
+['jFilterHari','jCari'].forEach(id=>$(id).addEventListener(id==='jCari'?'input':'change',renderJadwalAdmin));
+
+function pilihAksiJadwal(){
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between align-items-center mb-3"><h6 class="m-0">Kelola Jadwal</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+    <p class="small text-muted">Pilih bagian yang ingin ditambahkan atau diubah.</p>
+    <div class="d-grid gap-2"><button class="btn btn-primary" onclick="formJadwal()">📚 Tambah / Ubah Jadwal Pelajaran</button>
+    <button class="btn btn-outline-primary" onclick="formGuruPiket()">👥 Ubah Jadwal Guru Piket</button></div>`;
+  $('ov').classList.remove('hidden');
+}
+
+function formGuruPiket(){
+  const days=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const dayOpts=days.map(d=>`<option>${d}</option>`).join('');
+  const slots=[...new Map(JADWAL_ADMIN.map(z=>[`${z.hari}|${z.waktu}|${z.jam}`,z])).values()];
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between align-items-center mb-3"><h6 class="m-0">Ubah Jadwal Guru Piket</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+    <div id="piketAlert" class="alert hidden"></div><form id="piketForm"><div class="row g-2">
+    <div class="col-md-6"><label class="form-label small fw-semibold">Hari</label><select id="pfHari" class="form-select" required>${dayOpts}</select></div>
+    <div class="col-md-6"><label class="form-label small fw-semibold">Jam Ke</label><select id="pfSlot" class="form-select" required></select></div>
+    <div class="col-12"><label class="form-label small fw-semibold">Guru Piket</label><select id="pfGuru" class="form-select" required><option value="">Memuat daftar guru...</option></select></div>
+    </div><div class="d-flex gap-2 mt-3"><button id="pfSave" class="btn btn-main flex-fill">Simpan Guru Piket</button><button type="button" class="btn btn-outline-secondary" onclick="$('ov').classList.add('hidden')">Batal</button></div></form>`;
+  function refreshSlots(){const day=$('pfHari').value;const list=slots.filter(z=>z.hari===day);$('pfSlot').innerHTML=list.map(z=>`<option value="${encodeURIComponent(JSON.stringify({hari:z.hari,waktu:z.waktu,jam:z.jam}))}">Jam ${z.jam} · ${esc(z.waktu)}</option>`).join('')||'<option value="">Tidak ada jadwal pada hari ini</option>';}
+  $('pfHari').addEventListener('change',refreshSlots);refreshSlots();
+  google.script.run.withSuccessHandler(list=>{$('pfGuru').innerHTML='<option value="">-- Pilih Guru --</option>'+list.map(n=>`<option>${esc(n)}</option>`).join('')}).withFailureHandler(e=>toast('piketAlert',e.message||e,'danger')).getListGuru(T);
+  $('piketForm').addEventListener('submit',e=>{e.preventDefault();const slot=JSON.parse(decodeURIComponent($('pfSlot').value));const btn=$('pfSave');btn.disabled=true;btn.textContent='Menyimpan...';
+    google.script.run.withSuccessHandler(r=>{btn.disabled=false;btn.textContent='Simpan Guru Piket';if(!r.success){toast('piketAlert',r.message,'danger');return}$('ov').classList.add('hidden');toast('jAlert',r.message,'success');loadJadwalAdmin();google.script.run.withSuccessHandler(j=>{JADWAL=j||[];autoGuru()}).getJadwal(T)}).withFailureHandler(e=>{btn.disabled=false;btn.textContent='Simpan Guru Piket';toast('piketAlert',e.message||e,'danger')}).simpanGuruPiket(T,{...slot,guru:$('pfGuru').value});
+  });
+  $('ov').classList.remove('hidden');
+}
+function formJadwalSeed(encoded){formJadwal(0,JSON.parse(decodeURIComponent(encoded)));}
+function formJadwal(row,seed){
+  const x=row?JADWAL_ADMIN.find(z=>Number(z.row)===Number(row)):(seed||null);
+  const hariOpts=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'].map(d=>`<option ${x&&x.hari===d?'selected':''}>${d}</option>`).join('');
+  const kelasOpts=KELAS.map(k=>`<option ${x&&x.kelas===k?'selected':''}>${k}</option>`).join('');
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between align-items-center mb-3"><h6 class="m-0">${row?'Ubah Jadwal Pelajaran':'Tambah Jadwal Pelajaran'}</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+    <div id="jFormAlert" class="alert hidden"></div>
+    <form id="jadwalForm">
+      <input type="hidden" id="jfRow" value="${row&&x?x.row:''}">
+      <div class="row g-2">
+        <div class="col-md-6"><label class="form-label small fw-semibold">Hari</label><select id="jfHari" class="form-select" required>${hariOpts}</select></div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">Kelas</label><select id="jfKelas" class="form-select" required>${kelasOpts}</select></div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">Jam Pelajaran Ke-</label><input id="jfJam" type="number" min="1" max="12" class="form-control" value="${x?x.jam:1}" required></div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">Waktu</label><select id="jfWaktuPilih" class="form-select" required></select><input id="jfWaktuBaru" class="form-control mt-2 hidden" placeholder="Contoh: 07.00 - 07.40"></div>
+        <div class="col-12"><label class="form-label small fw-semibold">Guru Mata Pelajaran</label><select id="jfGuru" class="form-select" required><option value="">Memuat daftar guru...</option></select></div>
+        
+      </div>
+      <div class="d-flex gap-2 mt-3"><button id="jfSave" class="btn btn-main flex-fill">Simpan Jadwal</button><button type="button" class="btn btn-outline-secondary" onclick="$('ov').classList.add('hidden')">Batal</button></div>
+    </form>`;
+  const waktuList=[...new Set(JADWAL_ADMIN.map(z=>String(z.waktu||'').trim()).filter(Boolean))].sort();
+  if(x&&x.waktu&&!waktuList.includes(String(x.waktu)))waktuList.push(String(x.waktu));
+  $('jfWaktuPilih').innerHTML='<option value="">-- Pilih waktu --</option>'+waktuList.map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join('')+'<option value="__BARU__">＋ Tambah waktu baru...</option>';
+  if(x&&x.waktu)$('jfWaktuPilih').value=String(x.waktu);
+  $('jfWaktuPilih').addEventListener('change',()=>{
+    const baru=$('jfWaktuPilih').value==='__BARU__';
+    $('jfWaktuBaru').classList.toggle('hidden',!baru);
+    $('jfWaktuBaru').required=baru;
+    if(!baru)$('jfWaktuBaru').value='';
+  });
+  google.script.run.withSuccessHandler(list=>{
+    $('jfGuru').innerHTML='<option value="">-- Pilih Guru --</option>'+list.map(n=>`<option>${esc(n)}</option>`).join('');
+    if(row&&x)$('jfGuru').value=x.guru||'';
+  }).withFailureHandler(e=>toast('jFormAlert',e.message||e,'danger')).getListGuru(T);
+
+  $('ov').classList.remove('hidden');
+  $('jadwalForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const btn=$('jfSave');btn.disabled=true;btn.innerHTML='<span class="spinner-border spinner-border-sm"></span> Menyimpan...';
+    const payload={row:$('jfRow').value,hari:$('jfHari').value,kelas:$('jfKelas').value,jam:$('jfJam').value,
+      waktu:$('jfWaktuPilih').value==='__BARU__'?$('jfWaktuBaru').value.trim():$('jfWaktuPilih').value,piket:(x&&x.piket)||'',guru:$('jfGuru').value};
+    google.script.run.withSuccessHandler(r=>{
+      btn.disabled=false;btn.innerText='Simpan Jadwal';
+      if(!r.success){toast('jFormAlert',r.message,'danger');return}
+      $('ov').classList.add('hidden');toast('jAlert',r.message,'success');
+      loadJadwalAdmin();
+      // Refresh data used by form absensi, dashboard, and monitoring.
+      google.script.run.withSuccessHandler(j=>{JADWAL=j||[];autoGuru()}).getJadwal(T);
+      if(!$('tabMon').classList.contains('hidden'))loadMon();
+      if(!$('tabDash').classList.contains('hidden'))loadDash();
+    }).withFailureHandler(e=>{
+      btn.disabled=false;btn.innerText='Simpan Jadwal';toast('jFormAlert',e.message||e,'danger');
+    }).simpanJadwal(T,payload);
+  });
+}
+function hapusJadwalUI(row){
+  const x=JADWAL_ADMIN.find(z=>Number(z.row)===Number(row));
+  if(!x||!confirm('Hapus jadwal '+x.hari+' · kelas '+x.kelas+' · jam ke-'+x.jam+'?'))return;
+  google.script.run.withSuccessHandler(r=>{
+    toast('jAlert',r.message,r.success?'success':'danger');
+    if(r.success){
+      loadJadwalAdmin();
+      google.script.run.withSuccessHandler(j=>{JADWAL=j||[];autoGuru()}).getJadwal(T);
+      if(!$('tabMon').classList.contains('hidden'))loadMon();
+      if(!$('tabDash').classList.contains('hidden'))loadDash();
+    }
+  }).withFailureHandler(e=>toast('jAlert',e.message||e,'danger')).hapusJadwal(T,row);
+}
+
+// ===== USER =====
+let USERS=[];
+function loadUsers(){google.script.run.withSuccessHandler(l=>{USERS=l;renderUsers()}).withFailureHandler(fail).listUser(T)}
+function renderUsers(){const q=$('uCari').value.toLowerCase();
+  $('uBody').innerHTML=USERS.filter(u=>(u.username+u.nama).toLowerCase().includes(q)).map(u=>`<tr><td>${esc(u.username)}</td><td><span class="av sm d-inline-flex me-2">${ini(u.nama)}</span>${esc(u.nama)}</td><td>${u.role==='admin'?'<span class="bdg sI">admin</span>':'guru'}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary py-0 me-1" data-e="${esc(u.username)}">Edit</button><button class="btn btn-sm btn-outline-danger py-0" data-u="${esc(u.username)}">Hapus</button></td></tr>`).join('');
+  $('uBody').querySelectorAll('button[data-e]').forEach(b=>b.onclick=()=>editUserForm(b.dataset.e));
+  $('uBody').querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>{if(!confirm('Hapus user '+b.dataset.u+'?'))return;
+    google.script.run.withSuccessHandler(r=>{toast('uAlert',r.message,r.success?'success':'danger');loadUsers()}).hapusUser(T,b.dataset.u)})}
+$('uCari').addEventListener('input',renderUsers);
+function editUserForm(un){
+  const u=USERS.find(x=>x.username===un);if(!u)return;
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between mb-3"><h6 class="m-0">Edit Pengguna</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+  <div id="eAlert" class="alert hidden"></div>
+  <form id="editForm"><div class="mb-2"><label class="form-label small">Username <span class="text-muted">(tidak dapat diubah)</span></label><input class="form-control form-control-sm" value="${esc(u.username)}" disabled></div>
+  <div class="mb-2"><label class="form-label small">Nama lengkap + gelar</label><input id="eNama" class="form-control form-control-sm" value="${esc(u.nama)}" required></div>
+  <div class="mb-2"><label class="form-label small">Password baru</label><input id="ePass" class="form-control form-control-sm" placeholder="Kosongkan jika tidak diubah" autocomplete="new-password"></div>
+  <div class="mb-3"><label class="form-label small">Role</label><select id="eRole" class="form-select form-select-sm"><option value="guru">Guru</option><option value="admin">Admin</option></select></div>
+  <button id="eBtn" class="btn btn-main w-100">Simpan Perubahan</button></form>`;
+  $('eRole').value=String(u.role).toLowerCase()==='admin'?'admin':'guru';
+  $('ov').classList.remove('hidden');
+  $('editForm').addEventListener('submit',e=>{e.preventDefault();$('eBtn').disabled=true;$('eBtn').innerHTML='<span class="spinner-border spinner-border-sm"></span> Menyimpan...';
+    const done=()=>{$('eBtn').disabled=false;$('eBtn').innerText='Simpan Perubahan'};
+    google.script.run.withSuccessHandler(r=>{done();
+      if(!r.success){toast('eAlert',r.message,'danger');return}
+      $('ov').classList.add('hidden');toast('uAlert',r.message,'success');
+      if(un.toLowerCase()===String(ME.username).toLowerCase()){ME.name=$('eNama').value.trim();$('namaUser').innerText=ME.name;$('hiNama').innerText=ME.name;$('avMe').innerText=$('avTop').innerText=ini(ME.name)}
+      loadUsers()}).withFailureHandler(x=>{done();toast('eAlert',x.message,'danger')}).editUser(T,{username:un,nama:$('eNama').value,password:$('ePass').value,role:$('eRole').value})});
+}
+$('userForm').addEventListener('submit',e=>{e.preventDefault();
+  google.script.run.withSuccessHandler(r=>{toast('uAlert',r.message,r.success?'success':'danger');if(r.success){$('userForm').reset();loadUsers()}})
+  .tambahUser(T,{username:$('uUser').value,password:$('uPass').value,nama:$('uNama').value,role:$('uRole').value})});
+document.querySelectorAll('#tabInput form>*').forEach((e,i)=>e.style.animationDelay=(i*70)+'ms');
+// ===== LOGIN INTERAKTIF =====
+(function(){
+  const ls=$('loginSection'),tilt=$('lgTilt'),card=$('lbox'),pw=$('password'),us=$('username'),btn=$('btnLogin');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const h=new Date().getHours();
+  $('lgGreet').textContent=(h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam')+', Bapak/Ibu Guru';
+  // jam di bawah kartu
+  const clk=()=>{const n=new Date();$('lgTime').textContent=n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).replace(/\./g,':');
+    $('lgDate').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+  clk();setInterval(clk,1000);
+  // teks berganti
+  if(!reduce){const W=['secara langsung','dengan rapi','kapan saja','dalam satu layar'];let i=0;
+    setInterval(()=>{const r=$('lgRot');r.classList.add('out');setTimeout(()=>{i=(i+1)%W.length;r.textContent=W[i];r.classList.remove('out')},320)},2800)}
+  try{const u=localStorage.getItem('piket_user');if(u){us.value=u;$('remember').checked=true;pw.focus()}else us.focus()}catch(e){us.focus()}
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+    let raf=0;
+    ls.addEventListener('mousemove',e=>{
+      if(raf)return;
+      raf=requestAnimationFrame(()=>{raf=0;
+        const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+        ls.style.setProperty('--px',e.clientX+'px');ls.style.setProperty('--py',e.clientY+'px');
+        ls.style.setProperty('--mx',nx.toFixed(3));ls.style.setProperty('--my',ny.toFixed(3));
+        tilt.style.transform='perspective(1000px) rotateX('+(-ny*6).toFixed(2)+'deg) rotateY('+(nx*7).toFixed(2)+'deg)';
+        const r=card.getBoundingClientRect();card.style.setProperty('--gx',(e.clientX-r.left)+'px');card.style.setProperty('--gy',(e.clientY-r.top)+'px');
+      });
+    });
+    ls.addEventListener('mouseleave',()=>{tilt.style.transform='';ls.style.setProperty('--mx',0);ls.style.setProperty('--my',0)});
+    // tombol "magnetis"
+    btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();
+      btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*.12).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.25-2).toFixed(1)+'px)'});
+    btn.addEventListener('mouseleave',()=>{btn.style.transform=''});
+  }
+  $('eye').addEventListener('click',()=>$('eye').classList.toggle('on',pw.type==='text'));
+  const caps=e=>{if(e.getModifierState)$('capsWarn').classList.toggle('hidden',!e.getModifierState('CapsLock'))};
+  pw.addEventListener('keydown',caps);pw.addEventListener('keyup',caps);pw.addEventListener('blur',()=>$('capsWarn').classList.add('hidden'));
+  $('loginForm').addEventListener('submit',()=>{try{$('remember').checked?localStorage.setItem('piket_user',us.value.trim()):localStorage.removeItem('piket_user')}catch(e){}});
+})();
+// efek riak pada tombol utama
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.btn-main');if(!b||b.disabled)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,p=document.createElement('span');
+  p.className='rpl';p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+  b.appendChild(p);setTimeout(()=>p.remove(),650);
+});
+// angka KPI naik bertahap
+const KP_PREV={};
+function countUp(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.querySelectorAll('#kpis .n').forEach((el,i)=>{
+    const to=parseInt(el.textContent,10);if(isNaN(to))return;
+    const from=KP_PREV[i]===undefined?0:KP_PREV[i];KP_PREV[i]=to;if(from===to)return;
+    const t0=performance.now();
+    (function f(n){const p=Math.min(1,(n-t0)/800);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0);
+  });
+}
+
+</script>
+<script>
+/* ===== MESIN PEMBUAT JADWAL ===== */
+/* ===== MESIN PEMBUAT JADWAL KBM (tanpa bentrok guru) =====
+ * Input  : beban mengajar tiap guru per hari (dari Data Guru), jumlah jam tiap hari, segmen jam sambung.
+ * Proses : A) bagi guru ke kelas  B) sebar jam ke hari  C) tempatkan ke jam ke-N tanpa bentrok.
+ * Jaminan: Tahap C memakai pewarnaan sisi graf bipartit (teorema Konig) sehingga seorang guru
+ *          tidak pernah muncul dua kali pada baris (hari + jam) yang sama.
+ */
+var JG = (function () {
+  'use strict';
+
+  function mkRng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, r) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1)), x = arr[i]; arr[i] = arr[j]; arr[j] = x;
+    }
+    return arr;
+  }
+  function permutations(a) {
+    if (a.length <= 1) return [a.slice()];
+    var out = [];
+    for (var i = 0; i < a.length; i++) {
+      var rest = a.slice(0, i).concat(a.slice(i + 1));
+      permutations(rest).forEach(function (p) { out.push([a[i]].concat(p)); });
+    }
+    return out;
+  }
+  function chunk(n) { // pecah JP satu guru di satu kelas menjadi blok 2-3 jam (1 jika hanya 1)
+    var out = [];
+    if (n <= 0) return out;
+    if (n === 1) return [1];
+    var m = n;
+    if (m % 2 === 1) { out.push(3); m -= 3; }
+    while (m > 0) { out.push(2); m -= 2; }
+    return out;
+  }
+
+  /* ---------- Algoritma Hungaria (maksimum bobot, matriks persegi) ---------- */
+  function hungarianMax(W) {
+    var n = W.length, INF = 1e12, u = new Float64Array(n + 1), v = new Float64Array(n + 1), p = new Int32Array(n + 1), way = new Int32Array(n + 1), i, j;
+    for (i = 1; i <= n; i++) {
+      p[0] = i; var j0 = 0, minv = new Float64Array(n + 1).fill(INF), used = new Uint8Array(n + 1);
+      do {
+        used[j0] = 1; var i0 = p[j0], delta = INF, j1 = 0;
+        for (j = 1; j <= n; j++) if (!used[j]) {
+          var cur = -W[i0 - 1][j - 1] - u[i0] - v[j];
+          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+        }
+        for (j = 0; j <= n; j++) { if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta; }
+        j0 = j1;
+      } while (p[j0] !== 0);
+      do { var j1b = way[j0]; p[j0] = p[j1b]; j0 = j1b; } while (j0);
+    }
+    var res = new Int32Array(n);
+    for (j = 1; j <= n; j++) res[p[j] - 1] = j - 1;
+    return res;
+  }
+
+  function generate(o) {
+    var r = mkRng(o.seed || 1);
+    var kelas = o.kelas, NK = kelas.length, S = o.slots, ND = S.length, segs = o.segs;
+    var maxSeg = segs.map(function (a) { return Math.max.apply(null, a); });
+    var brk = segs.map(function (a) { var b = [], p = 0; a.forEach(function (l, i) { p += l; if (i < a.length - 1) b[p - 1] = true; }); return b; });
+    var errors = [], warn = [];
+
+    /* guru aktif (punya JP) */
+    var G = [];
+    o.guru.forEach(function (g) {
+      var jp = []; for (var t = 0; t < ND; t++) jp.push(Math.max(0, parseInt(g.jp[t], 10) || 0));
+      var tot = jp.reduce(function (a, b) { return a + b; }, 0);
+      if (tot > 0) G.push({ idx: G.length, kode: String(g.kode), nama: g.nama || g.kode, mapel: String(g.mapel || 'LAINNYA').trim().toUpperCase() || 'LAINNYA', jp: jp, tot: tot });
+    });
+    var NG = G.length;
+    if (!NG) return { ok: false, errors: ['Belum ada data JP guru. Isi JP tiap hari pada Data Guru terlebih dahulu.'] };
+    var tanpaMapel = o.guru.filter(function (g) { return !String(g.mapel || '').trim() && g.jp.some(function (x) { return (parseInt(x, 10) || 0) > 0; }); }).map(function (g) { return g.kode; });
+    if (tanpaMapel.length) return { ok: false, errors: ['Mata pelajaran belum diisi untuk guru: ' + tanpaMapel.join(', ') + '.'] };
+
+    /* pemeriksaan kapasitas */
+    var emptyDay = [];
+    for (var t = 0; t < ND; t++) {
+      var sup = 0; G.forEach(function (g) { sup += g.jp[t]; });
+      emptyDay[t] = NK * S[t] - sup;
+      if (emptyDay[t] < 0) errors.push('Total JP hari ke-' + (t + 1) + ' (' + sup + ') melebihi kapasitas ' + (NK * S[t]) + ' jam kelas.');
+    }
+    G.forEach(function (g) {
+      for (var t = 0; t < ND; t++) if (g.jp[t] > S[t]) errors.push(g.kode + ' (' + g.nama + '): JP hari ke-' + (t + 1) + ' = ' + g.jp[t] + ', lebih besar dari jumlah jam hari itu (' + S[t] + ').');
+    });
+    if (errors.length) return { ok: false, errors: errors };
+
+    /* kelas yang boleh diajar tiap guru (kosong = semua kelas) + batas min/maks jam per kolom */
+    var BMIN = Math.max(1, Math.min(4, parseInt(o.minBlok, 10) || 2)), BMAX = Math.max(BMIN, Math.min(5, parseInt(o.maxBlok, 10) || 3));
+    G.forEach(function (g) {
+      var src = o.guru.filter(function (x) { return String(x.kode) === g.kode; })[0] || {};
+      var cl = (src.cls || []).map(String).filter(function (x) { return kelas.indexOf(x) >= 0; });
+      if (!cl.length) cl = kelas.slice();
+      var kj = src.kj || {};
+      Object.keys(kj).forEach(function (k) { if (kelas.indexOf(k) >= 0 && cl.indexOf(k) < 0 && (parseInt(kj[k], 10) || 0) > 0) cl.push(k); });
+      g.elig = []; g.okc = new Array(NK).fill(false); g.fix = new Array(NK).fill(-1); g.hasFix = false;
+      kelas.forEach(function (kl, ci) {
+        if (cl.indexOf(kl) >= 0) { g.elig.push(ci); g.okc[ci] = true; var v = parseInt(kj[kl], 10) || 0; if (v > 0) { g.fix[ci] = v; g.hasFix = true; } }
+      });
+    });
+    function namaKelas(el) { var n = el.map(function (i) { return kelas[i]; }); return n.length > 8 ? n.slice(0, 8).join(', ') + ', …' : n.join(', '); }
+    G.forEach(function (g) {
+      for (var t = 0; t < ND; t++) if (g.jp[t] > g.elig.length * BMAX) errors.push(g.kode + ' (' + g.nama + '): JP ' + (o.hari ? o.hari[t] : 'hari ke-' + (t + 1)) + ' = ' + g.jp[t] + ' tidak muat di ' + g.elig.length + ' kelas pilihan (maksimal ' + BMAX + ' jam per kelas per hari). Tambah pilihan kelas atau naikkan batas maksimal.');
+    });
+    G.forEach(function (g) {
+      if (!g.hasFix) return;
+      var sf = 0, nflex = 0; g.elig.forEach(function (ci) { if (g.fix[ci] >= 0) sf += g.fix[ci]; else nflex++; });
+      if (sf > g.tot) errors.push(g.kode + ' (' + g.nama + '): jumlah jam per kelas (' + sf + ') melebihi total JP guru (' + g.tot + ').');
+      else if (!nflex && sf !== g.tot) errors.push(g.kode + ' (' + g.nama + '): jumlah jam per kelas (' + sf + ') tidak sama dengan total JP guru (' + g.tot + '). Samakan, atau kosongkan jam pada sebagian kelas agar dibagi otomatis.');
+    });
+    for (var cc0 = 0; cc0 < NK; cc0++) for (var tt0 = 0; tt0 < ND; tt0++) {
+      var capCls = 0; G.forEach(function (g) { if (g.okc[cc0] && g.jp[tt0] > 0) capCls += Math.min(g.jp[tt0], BMAX); });
+      if (capCls < S[tt0]) errors.push('Kelas ' + kelas[cc0] + ' pada ' + (o.hari ? o.hari[tt0] : 'hari ke-' + (tt0 + 1)) + ' butuh ' + S[tt0] + ' jam, tetapi guru yang memilih kelas ini pada hari itu hanya bisa mengisi ' + capCls + ' jam. Tambahkan pilihan kelas atau JP guru.');
+    }
+    var sets = {}; G.forEach(function (g) { sets[g.elig.join(',')] = g.elig; });
+    Object.keys(sets).forEach(function (key) {
+      var E = sets[key];
+      for (var t = 0; t < ND; t++) {
+        var sup = 0; G.forEach(function (g) { if (g.elig.every(function (q) { return E.indexOf(q) >= 0; })) sup += g.jp[t]; });
+        if (sup > E.length * S[t]) errors.push('JP guru yang hanya mengajar kelas ' + namaKelas(E) + ' pada ' + (o.hari ? o.hari[t] : 'hari ke-' + (t + 1)) + ' berjumlah ' + sup + ', melebihi kapasitas ' + (E.length * S[t]) + ' jam kelas tersebut.');
+      }
+    });
+    if (errors.length) return { ok: false, errors: errors };
+
+    /* ---------- TAHAP A+B: blok jam (min. 2 jam berurutan) -> kelas, per hari ---------- */
+    var mList = []; G.forEach(function (g) { if (mList.indexOf(g.mapel) < 0) mList.push(g.mapel); });
+    var mi = G.map(function (g) { return mList.indexOf(g.mapel); }), NM = mList.length;
+    var tMap = mList.map(function (m) { return G.reduce(function (a, g) { return a + (g.mapel === m ? g.tot : 0); }, 0); });
+    var singleOK = tMap.map(function (v) { return v / NK <= 1.2; }); // mapel 1 JP/kelas (mis. BK) boleh 1 jam
+    var emptyDay = [], nEmptyTot = 0;
+    for (var t0 = 0; t0 < ND; t0++) { var sp = 0; G.forEach(function (g) { sp += g.jp[t0]; }); emptyDay[t0] = NK * S[t0] - sp; nEmptyTot += emptyDay[t0]; }
+
+    var PEN1BASE = o.pen1 || 4, PEN1 = PEN1BASE;
+    function partsOf(d, single) { // cara memecah d jam menjadi blok berurutan 1..BMAX jam per kelas per hari
+      var res = [];
+      if (d === 1) return [[1]];
+      (function rec(rem, mx, cur, low) {
+        if (rem === 0) { res.push(cur.slice()); return; }
+        for (var p = Math.min(mx, rem); p >= 1; p--) {
+          var isLow = p < BMIN && !(single && p === 1);
+          cur.push(p); rec(rem - p, p, cur, low + (isLow ? 1 : 0)); cur.pop();
+        }
+      })(d, BMAX, [], 0);
+      return res;
+    }
+    function pcost(p, tt, single) {
+      var c = 0; p.forEach(function (x) { if (x < BMIN && !(single && x === 1)) c += PEN1 * (BMIN - x); if (x > maxSeg[tt]) c += 2 * (x - maxSeg[tt]); });
+      return c;
+    }
+    var PARTS = G.map(function (g, gi) { return g.jp.map(function (d, tt) { return d > 0 ? partsOf(d, singleOK[mi[gi]]).filter(function (p) { return p.length <= G[gi].elig.length; }) : []; }); });
+    for (var pg = 0; pg < NG; pg++) for (var pt = 0; pt < ND; pt++) if (G[pg].jp[pt] > 0 && !PARTS[pg][pt].length) return { ok: false, errors: [G[pg].kode + ': tidak ada cara membagi JP ' + (o.hari ? o.hari[pt] : 'hari ke-' + (pt + 1)) + ' dengan batas min/maks jam per kolom dan kelas pilihan.'] };
+
+    function attemptAB() {
+      /* target jam per kelas per mapel (ideal): JP tiap guru dibagi rata ke kelas pilihannya, guru dengan pilihan sempit dulu */
+      var Tg = [];
+      for (var c = 0; c < NK; c++) Tg.push(new Array(NM).fill(0));
+      for (var m = 0; m < NM; m++) {
+        var Pc = new Array(NK).fill(0);
+        G.filter(function (g, gi2) { return mi[gi2] === m; }).sort(function (a, b) { return a.elig.length - b.elig.length || b.tot - a.tot; }).forEach(function (g) {
+          var pool = g.elig, rest = g.tot;
+          if (g.hasFix) { pool = g.elig.filter(function (q) { return g.fix[q] < 0; }); g.elig.forEach(function (q) { if (g.fix[q] >= 0) { Pc[q] += g.fix[q]; rest -= g.fix[q]; } }); }
+          for (var u = 0; u < rest && pool.length; u++) {
+            var cand = shuffle(pool.slice(), r), bc = cand[0];
+            cand.forEach(function (q) { if (Pc[q] < Pc[bc]) bc = q; });
+            Pc[bc]++;
+          }
+        });
+        for (c = 0; c < NK; c++) Tg[c][m] = Pc[c];
+      }
+      var blocks = [], cnt = [], tot = [], ntM = [], x = new Int16Array(NK * NG), dayCls = new Uint8Array(NG * ND * NK), curPart = [];
+      for (c = 0; c < NK; c++) { cnt.push(new Array(ND).fill(0)); tot.push(new Array(NM).fill(0)); ntM.push(new Array(NM).fill(0)); }
+      function addB(b) {
+        cnt[b.c][b.t] += b.s;
+        if (b.i >= 0) { var k = b.c * NG + b.i, m2 = mi[b.i]; if (x[k] === 0) ntM[b.c][m2]++; x[k] += b.s; tot[b.c][m2] += b.s; dayCls[(b.i * ND + b.t) * NK + b.c]++; }
+      }
+      function remB(b) {
+        cnt[b.c][b.t] -= b.s;
+        if (b.i >= 0) { var k = b.c * NG + b.i, m2 = mi[b.i]; x[k] -= b.s; if (x[k] === 0) ntM[b.c][m2]--; tot[b.c][m2] -= b.s; dayCls[(b.i * ND + b.t) * NK + b.c]--; }
+      }
+      function register(b) { b.idx = blocks.length; blocks.push(b); addB(b); }
+      function unregister(b) { remB(b); var last = blocks.pop(); if (last !== b) { blocks[b.idx] = last; last.idx = b.idx; } }
+      var fixv = new Int16Array(NK * NG).fill(-1), need = new Int16Array(NK * NG), WF = o.WF || 5;
+      G.forEach(function (g, gi) { g.elig.forEach(function (q) { if (g.fix[q] >= 0) { fixv[q * NG + gi] = g.fix[q]; need[q * NG + gi] = g.fix[q]; } }); });
+      function eFX(cc, ii) { if (ii < 0) return 0; var f = fixv[cc * NG + ii]; return f >= 0 ? WF * Math.abs(x[cc * NG + ii] - f) : 0; }
+      /* inisialisasi per hari: isi kelas dengan blok terbesar dulu */
+      for (var t = 0; t < ND; t++) {
+        var todo = [], capc = new Array(NK).fill(S[t]);
+        for (var gi = 0; gi < NG; gi++) if (G[gi].jp[t] > 0) {
+          var opts = PARTS[gi][t], bestP = null, bestC = 1e9;
+          shuffle(opts.slice(), r).forEach(function (p) { var pc = pcost(p, t, singleOK[mi[gi]]); if (pc < bestC) { bestC = pc; bestP = p; } });
+          curPart[gi * ND + t] = bestP;
+          bestP.forEach(function (sz) { todo.push({ i: gi, t: t, s: sz }); });
+        }
+        for (var e = 0; e < emptyDay[t]; e++) todo.push({ i: -1, t: t, s: 1 });
+        shuffle(todo, r).sort(function (a, b) { return b.s - a.s; });
+        todo.forEach(function (b) {
+          var cands = b.i >= 0 ? G[b.i].elig : kelas.map(function (_, q) { return q; }), best = -1, bs = -1e9;
+          cands.forEach(function (cc) {
+            if (b.i >= 0 && dayCls[(b.i * ND + t) * NK + cc] > 0) return;
+            var sc = capc[cc] - b.s >= 0 ? capc[cc] + r() * 0.9 + (b.i >= 0 && need[cc * NG + b.i] >= b.s ? 25 : 0) : capc[cc] - b.s - 50;
+            if (sc > bs) { bs = sc; best = cc; }
+          });
+          if (best < 0) best = cands[Math.floor(r() * cands.length)];
+          b.c = best; capc[best] -= b.s; if (b.i >= 0) need[best * NG + b.i] = Math.max(0, need[best * NG + b.i] - b.s); register(b);
+        });
+      }
+      function eCD(cc, tt) { return WE1 * Math.abs(cnt[cc][tt] - S[tt]); }
+      function eMC(cc, mm) { return Math.abs(tot[cc][mm] - Tg[cc][mm]) + 2 * Math.max(0, ntM[cc][mm] - 1); }
+      var WE1 = o.WE1 || 6, ITER = o.iter || 700000, T0 = o.T0 || 2.5, T1 = o.T1 || 0.08, since = 0, E1 = 0;
+      function fullE1() { var s2 = 0; for (var cc = 0; cc < NK; cc++) for (var tt = 0; tt < ND; tt++) s2 += Math.abs(cnt[cc][tt] - S[tt]); return s2; }
+      for (var it = 0; it < ITER; it++) {
+        var frac = it / ITER, Temp = T0 + (T1 - T0) * frac;
+        if (it % 2000 === 0) { E1 = fullE1(); if (E1 === 0 && frac > 0.6 && since > 90000) break; }
+        since++;
+        var mv = r(), b1 = blocks[Math.floor(r() * blocks.length)], before, after, dd;
+        if (mv < 0.3) { /* pindah blok ke kelas lain */
+          var el = b1.i >= 0 ? G[b1.i].elig : null, c2 = el ? el[Math.floor(r() * el.length)] : Math.floor(r() * NK), c1 = b1.c;
+          if (c2 === c1) continue;
+          if (b1.i >= 0 && dayCls[(b1.i * ND + b1.t) * NK + c2] > 0) continue;
+          var m1 = b1.i >= 0 ? mi[b1.i] : -1;
+          before = eCD(c1, b1.t) + eCD(c2, b1.t) + (m1 >= 0 ? eMC(c1, m1) + eMC(c2, m1) : 0) + eFX(c1, b1.i) + eFX(c2, b1.i);
+          remB(b1); b1.c = c2; addB(b1);
+          after = eCD(c1, b1.t) + eCD(c2, b1.t) + (m1 >= 0 ? eMC(c1, m1) + eMC(c2, m1) : 0) + eFX(c1, b1.i) + eFX(c2, b1.i);
+          dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { if (dd < 0) since = 0; } else { remB(b1); b1.c = c1; addB(b1); }
+        } else if (mv < 0.55) { /* tukar kelas dua blok pada hari yang sama */
+          var b2 = null, tr;
+          for (tr = 0; tr < 8; tr++) { var q = blocks[Math.floor(r() * blocks.length)]; if (q !== b1 && q.t === b1.t && q.c !== b1.c) { b2 = q; break; } }
+          if (!b2) continue;
+          var ca = b1.c, cb = b2.c;
+          if (b1.i >= 0 && (!G[b1.i].okc[cb] || dayCls[(b1.i * ND + b1.t) * NK + cb] > 0)) continue;
+          if (b2.i >= 0 && (!G[b2.i].okc[ca] || dayCls[(b2.i * ND + b2.t) * NK + ca] > 0)) continue;
+          var ma = b1.i >= 0 ? mi[b1.i] : -1, mb = b2.i >= 0 ? mi[b2.i] : -1;
+          function loc() { var v = eCD(ca, b1.t) + eCD(cb, b1.t) + eFX(ca, b1.i) + eFX(cb, b1.i) + eFX(ca, b2.i) + eFX(cb, b2.i); [ma, mb].forEach(function (mm, z) { if (mm >= 0 && !(z === 1 && mb === ma)) v += eMC(ca, mm) + eMC(cb, mm); }); return v; }
+          before = loc(); remB(b1); remB(b2); b1.c = cb; b2.c = ca; addB(b1); addB(b2); after = loc(); dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { if (dd < 0) since = 0; } else { remB(b1); remB(b2); b1.c = ca; b2.c = cb; addB(b1); addB(b2); }
+        } else if (mv < 0.8) { /* tukar hari dua blok sejenis milik guru yang sama (jam per kelas & JP per hari tetap) */
+          if (b1.i < 0) continue;
+          var b3 = null, tr3;
+          for (tr3 = 0; tr3 < 10; tr3++) { var q3 = blocks[Math.floor(r() * blocks.length)]; if (q3.i === b1.i && q3.t !== b1.t && q3.c !== b1.c && q3.s === b1.s) { b3 = q3; break; } }
+          if (!b3) continue;
+          var ta = b1.t, tb = b3.t, cA = b1.c, cB = b3.c;
+          if (dayCls[(b1.i * ND + tb) * NK + cA] > 0 || dayCls[(b1.i * ND + ta) * NK + cB] > 0) continue;
+          function loc3() { return eCD(cA, ta) + eCD(cA, tb) + eCD(cB, ta) + eCD(cB, tb); }
+          before = loc3(); remB(b1); remB(b3); b1.t = tb; b3.t = ta; addB(b1); addB(b3); after = loc3(); dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { if (dd < 0) since = 0; } else { remB(b1); remB(b3); b1.t = ta; b3.t = tb; addB(b1); addB(b3); }
+        } else { /* susun ulang pembagian jam guru pada satu hari (mis. 4 = 2+2 atau 4) */
+          if (b1.i < 0) continue;
+          var gi2 = b1.i, tt2 = b1.t, opts2 = PARTS[gi2][tt2];
+          if (opts2.length < 2) continue;
+          var np = opts2[Math.floor(r() * opts2.length)], op = curPart[gi2 * ND + tt2];
+          if (np === op) continue;
+          var old = blocks.filter(function (z) { return z.i === gi2 && z.t === tt2; });
+          var mm2 = mi[gi2], touched = {};
+          old.forEach(function (z) { touched[z.c] = 1; });
+          var used = {}, nb = [], oldCls = old.map(function (z) { return z.c; });
+          shuffle(oldCls, r);
+          np.forEach(function (sz) {
+            var cc = -1;
+            for (var z = 0; z < oldCls.length; z++) if (!used[oldCls[z]]) { cc = oldCls[z]; break; }
+            if (cc < 0) { var cand = G[gi2].elig.filter(function (q) { return !used[q]; }); cc = cand[Math.floor(r() * cand.length)]; }
+            used[cc] = 1; touched[cc] = 1; nb.push({ i: gi2, t: tt2, s: sz, c: cc });
+          });
+          var cl = Object.keys(touched).map(Number);
+          function loc2() { var v = 0; cl.forEach(function (cc) { v += eCD(cc, tt2) + eMC(cc, mm2) + eFX(cc, gi2); }); return v; }
+          before = loc2() + pcost(op, tt2, singleOK[mm2]);
+          old.forEach(unregister); nb.forEach(register);
+          after = loc2() + pcost(np, tt2, singleOK[mm2]); dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { curPart[gi2 * ND + tt2] = np; if (dd < 0) since = 0; }
+          else { nb.forEach(unregister); old.forEach(register); }
+        }
+      }
+      E1 = fullE1();
+      var fxBad = 0; for (var qq = 0; qq < fixv.length; qq++) if (fixv[qq] >= 0 && x[qq] !== fixv[qq]) fxBad++;
+      if (fxBad && E1 === 0) return { ok: false, errors: ['Jam mengajar per kelas belum bisa dipenuhi untuk ' + fxBad + ' pasangan guru-kelas. Coba seed lain atau periksa jam per kelas.'] };
+      if (E1 !== 0) return { ok: false, errors: ['Penyebaran jam ke kelas belum menemukan solusi (sisa selisih ' + E1 + '). Coba tekan "Buat Jadwal" lagi / ubah seed, longgarkan batas minimal–maksimal jam per kolom, atau periksa pilihan kelas dan JP guru.'] };
+      var cells = [], emptyCD2 = []; for (c = 0; c < NK; c++) emptyCD2.push(new Array(ND).fill(0));
+      var singles = 0;
+      blocks.forEach(function (b) {
+        if (b.i < 0) { emptyCD2[b.c][b.t]++; return; }
+        if (b.s < BMIN && !(b.s === 1 && singleOK[mi[b.i]])) singles++;
+        for (var z = 0; z < b.s; z++) cells.push({ i: b.i, c: b.c, t: b.t });
+      });
+      return { ok: true, cells: cells, emptyCD: emptyCD2, singles: singles };
+    }
+
+    /* ---------- penyelesai cadangan: matriks jam guru x kelas x hari (menjaga jam per kelas yang dikunci) ---------- */
+    function attemptMatrix() {
+      var NT = NG + 1, EI = NG, c, t, i, m;
+      var Y = new Int8Array(NT * NK * ND), x = new Int16Array(NT * NK);
+      var cnt = [], tot = [], ntM = [];
+      for (c = 0; c < NK; c++) { cnt.push(new Array(ND).fill(0)); tot.push(new Array(NM).fill(0)); ntM.push(new Array(NM).fill(0)); }
+      var single = G.map(function (g, gi) { return singleOK[mi[gi]]; });
+      /* target ideal per kelas per mapel */
+      var Tg = []; for (c = 0; c < NK; c++) Tg.push(new Array(NM).fill(0));
+      for (m = 0; m < NM; m++) {
+        var Pc = new Array(NK).fill(0);
+        G.filter(function (g, gi2) { return mi[gi2] === m; }).sort(function (a, b) { return a.elig.length - b.elig.length || b.tot - a.tot; }).forEach(function (g) {
+          var pool = g.elig, rest = g.tot;
+          if (g.hasFix) { pool = g.elig.filter(function (q) { return g.fix[q] < 0; }); g.elig.forEach(function (q) { if (g.fix[q] >= 0) { Pc[q] += g.fix[q]; rest -= g.fix[q]; } }); }
+          for (var u = 0; u < rest && pool.length; u++) { var cand = shuffle(pool.slice(), r), bc = cand[0]; cand.forEach(function (q) { if (Pc[q] < Pc[bc]) bc = q; }); Pc[bc]++; }
+        });
+        for (c = 0; c < NK; c++) Tg[c][m] = Pc[c];
+      }
+      /* beban kelas awal: x tetap + sisa dibagi per potongan */
+      var load = []; for (m = 0; m < NM; m++) load.push(new Array(NK).fill(0));
+      G.forEach(function (g, gi) { g.elig.forEach(function (q) { if (g.fix[q] >= 0) load[mi[gi]][q] += g.fix[q]; }); });
+      var X0 = []; for (i = 0; i < NG; i++) X0.push(new Array(NK).fill(0));
+      shuffle(G.map(function (g, gi) { return gi; }), r).sort(function (a, b) { return G[a].elig.length - G[b].elig.length; }).forEach(function (gi) {
+        var g = G[gi], mm = mi[gi], rest = g.tot, flex = [];
+        g.elig.forEach(function (q) { if (g.fix[q] >= 0) { X0[gi][q] = g.fix[q]; rest -= g.fix[q]; } else flex.push(q); });
+        if (!g.hasFix) flex = g.elig.slice();
+        if (rest <= 0 || !flex.length) return;
+        var c0 = singleOK[mm] ? 1 : Math.max(BMIN, Math.min(BMAX, Math.round(tMap[mm] / NK))), nCls = Math.max(1, Math.floor(rest / c0));
+        if (nCls > flex.length) nCls = flex.length;
+        var pick = shuffle(flex.slice(), r).sort(function (a, b) { return load[mm][a] - load[mm][b]; }).slice(0, nCls);
+        var base = Math.floor(rest / nCls), ex = rest - base * nCls;
+        pick.forEach(function (q, z) { var v = base + (z < ex ? 1 : 0); X0[gi][q] += v; load[mm][q] += v; });
+      });
+      /* sebar jam tiap guru ke hari (transport acak) */
+      function changeY(ii, cc, tt, dl) {
+        Y[(ii * NK + cc) * ND + tt] += dl; cnt[cc][tt] += dl;
+        if (ii < NG) { var mm = mi[ii], k = ii * NK + cc; if (x[k] === 0 && dl > 0) ntM[cc][mm]++; x[k] += dl; if (x[k] === 0) ntM[cc][mm]--; tot[cc][mm] += dl; } else x[ii * NK + cc] += dl;
+      }
+      for (i = 0; i < NG; i++) {
+        var rem = G[i].jp.slice(), cls = [];
+        for (c = 0; c < NK; c++) if (X0[i][c] > 0) cls.push(c);
+        shuffle(cls, r).sort(function (a, b) { return X0[i][b] - X0[i][a]; });
+        cls.forEach(function (cc) {
+          var xr = X0[i][cc];
+          while (xr > 0) {
+            var best = -1, bs = -1e9;
+            for (var tt = 0; tt < ND; tt++) {
+              if (rem[tt] <= 0) continue;
+              var cur = Y[(i * NK + cc) * ND + tt], part = Math.min(xr, rem[tt], BMAX - cur);
+              var sc = part <= 0 ? -100 + rem[tt] : (part === xr ? 50 : part * 5) - Math.abs(rem[tt] - part) * 0.5 + r() * 3;
+              if (sc > bs) { bs = sc; best = tt; }
+            }
+            if (best < 0) return { ok: false, errors: ['Pembagian hari guru ' + G[i].kode + ' gagal.'] };
+            var pt = Math.max(1, Math.min(xr, rem[best], Math.max(1, BMAX - Y[(i * NK + cc) * ND + best])));
+            changeY(i, cc, best, pt); rem[best] -= pt; xr -= pt;
+          }
+        });
+      }
+      for (t = 0; t < ND; t++) for (var e = 0; e < emptyDay[t]; e++) {
+        var bc2 = 0, bcap = -1e9; for (c = 0; c < NK; c++) { var cp = S[t] - cnt[c][t] + r() * 0.5; if (cp > bcap) { bcap = cp; bc2 = c; } }
+        changeY(EI, bc2, t, 1);
+      }
+      var WE1b = o.WE1 || 6, WE1 = WE1b * 0.4, WB = 8;
+      function eCD(cc, tt) { return WE1 * Math.abs(cnt[cc][tt] - S[tt]); }
+      function eMC(cc, mm) { return mm < 0 ? 0 : Math.abs(tot[cc][mm] - Tg[cc][mm]) + 2 * Math.max(0, ntM[cc][mm] - 1); }
+      function fc(ii, cc, tt) {
+        var y = Y[(ii * NK + cc) * ND + tt]; if (y <= 0) return 0;
+        var v = 0, sg = ii < NG && single[ii];
+        if (ii < NG) { if (y < BMIN && !(sg && y === 1)) v += PMV * (BMIN - y); if (y > maxSeg[tt]) v += 2 * (y - maxSeg[tt]); }
+        if (y > BMAX) v += WB * (y - BMAX);
+        return v;
+      }
+      function fullE1() { var s2 = 0; for (var cc = 0; cc < NK; cc++) for (var tt = 0; tt < ND; tt++) s2 += Math.abs(cnt[cc][tt] - S[tt]); return s2; }
+      var ITER = o.iterM || 3000000, T0 = 2.2, T1 = 0.08, since = 0, E1 = fullE1();
+      for (var it = 0; it < ITER; it++) {
+        var frac = it / ITER, Temp = T0 + (T1 - T0) * frac;
+        WE1 = WE1b * (frac < 0.25 ? 0.4 : frac < 0.45 ? 1 : 2.5);
+        if (it % 2000 === 0) { E1 = fullE1(); if (E1 === 0 && frac > 0.6 && since > 90000) break; }
+        since++;
+        var mv = r(); if (E1 > 0) mv = mv < 0.45 ? mv * 0.5555 : mv < 0.7 ? 0.25 + (mv - 0.45) * 0.68 : mv < 0.85 ? 0.42 + (mv - 0.7) * 1.0667 : 0.58 + (mv - 0.85) * 2.8;
+        var ii = Math.floor(r() * NT), el = ii < NG ? G[ii].elig : null, c1, c2, a, b, m2, before, after, dd;
+        function pickC() { return el ? el[Math.floor(r() * el.length)] : Math.floor(r() * NK); }
+        if (mv < 0.25) { /* tukar jam antar hari antar dua kelas (JP per hari & per kelas tetap) */
+          if (ii >= NG) continue;
+          c1 = pickC(); c2 = pickC(); a = Math.floor(r() * ND); b = Math.floor(r() * ND);
+          if (c1 === c2 || a === b) continue;
+          var y1 = Y[(ii * NK + c1) * ND + a], y2 = Y[(ii * NK + c2) * ND + b];
+          if (y1 <= 0 || y2 <= 0) continue;
+          m2 = 1 + Math.floor(r() * Math.min(y1, y2));
+          if (Y[(ii * NK + c1) * ND + b] + m2 > BMAX || Y[(ii * NK + c2) * ND + a] + m2 > BMAX) continue;
+          var loc = function () { return eCD(c1, a) + eCD(c1, b) + eCD(c2, a) + eCD(c2, b) + fc(ii, c1, a) + fc(ii, c1, b) + fc(ii, c2, a) + fc(ii, c2, b); };
+          before = loc(); changeY(ii, c1, a, -m2); changeY(ii, c1, b, m2); changeY(ii, c2, b, -m2); changeY(ii, c2, a, m2); after = loc(); dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { if (dd < 0) since = 0; } else { changeY(ii, c1, a, m2); changeY(ii, c1, b, -m2); changeY(ii, c2, b, m2); changeY(ii, c2, a, -m2); }
+        } else if (mv < 0.42) { /* pindahkan jam pada hari yang sama ke kelas lain (hanya kelas tanpa jam tetap) */
+          c1 = pickC(); c2 = pickC(); a = Math.floor(r() * ND);
+          if (c1 === c2) continue;
+          if (ii < NG && (G[ii].fix[c1] >= 0 || G[ii].fix[c2] >= 0)) continue;
+          var ya = Y[(ii * NK + c1) * ND + a]; if (ya <= 0) continue;
+          m2 = 1 + Math.floor(r() * ya);
+          if (Y[(ii * NK + c2) * ND + a] + m2 > BMAX && ii < NG) continue;
+          var mm2 = ii < NG ? mi[ii] : -1;
+          var loc2 = function () { return eCD(c1, a) + eCD(c2, a) + eMC(c1, mm2) + eMC(c2, mm2) + (ii < NG ? fc(ii, c1, a) + fc(ii, c2, a) : 0); };
+          before = loc2(); changeY(ii, c1, a, -m2); changeY(ii, c2, a, m2); after = loc2(); dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { if (dd < 0) since = 0; } else { changeY(ii, c1, a, m2); changeY(ii, c2, a, -m2); }
+        } else if (mv < 0.58) { /* dua guru saling menukar kelas pada hari yang sama (hanya kelas tanpa jam tetap) */
+          var i2 = Math.floor(r() * NT), el2 = i2 < NG ? G[i2].elig : null;
+          if (i2 === ii) continue;
+          c1 = pickC(); c2 = el2 ? el2[Math.floor(r() * el2.length)] : Math.floor(r() * NK); a = Math.floor(r() * ND);
+          if (c1 === c2) continue;
+          if (ii < NG && (!G[ii].okc[c2] || G[ii].fix[c1] >= 0 || G[ii].fix[c2] >= 0)) continue;
+          if (i2 < NG && (!G[i2].okc[c1] || G[i2].fix[c1] >= 0 || G[i2].fix[c2] >= 0)) continue;
+          var ya1 = Y[(ii * NK + c1) * ND + a], ya2 = Y[(i2 * NK + c2) * ND + a];
+          if (ya1 <= 0 || ya2 <= 0) continue;
+          m2 = 1 + Math.floor(r() * Math.min(ya1, ya2));
+          if ((ii < NG && Y[(ii * NK + c2) * ND + a] + m2 > BMAX) || (i2 < NG && Y[(i2 * NK + c1) * ND + a] + m2 > BMAX)) continue;
+          var mA = ii < NG ? mi[ii] : -1, mB = i2 < NG ? mi[i2] : -1;
+          var loc3 = function () { var v = eMC(c1, mA) + eMC(c2, mA) + (mB !== mA ? eMC(c1, mB) + eMC(c2, mB) : 0); if (ii < NG) v += fc(ii, c1, a) + fc(ii, c2, a); if (i2 < NG) v += fc(i2, c1, a) + fc(i2, c2, a); return v; };
+          before = loc3(); changeY(ii, c1, a, -m2); changeY(ii, c2, a, m2); changeY(i2, c2, a, -m2); changeY(i2, c1, a, m2); after = loc3(); dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { if (dd < 0) since = 0; } else { changeY(ii, c1, a, m2); changeY(ii, c2, a, -m2); changeY(i2, c2, a, m2); changeY(i2, c1, a, -m2); }
+        } else { /* dua guru saling menukar hari antara dua kelas: jam per kelas-hari, JP per hari, jam per kelas semuanya tetap */
+          if (ii >= NG) continue;
+          c1 = pickC(); c2 = pickC(); a = Math.floor(r() * ND); b = Math.floor(r() * ND);
+          if (c1 === c2 || a === b) continue;
+          var A1 = Y[(ii * NK + c1) * ND + a], B1 = Y[(ii * NK + c2) * ND + b];
+          if (A1 <= 0 || B1 <= 0) continue;
+          var cands4 = [];
+          for (var q4 = 0; q4 < NG; q4++) { if (q4 === ii) continue; if (Y[(q4 * NK + c1) * ND + b] > 0 && Y[(q4 * NK + c2) * ND + a] > 0) cands4.push(q4); }
+          if (!cands4.length) continue;
+          var j2 = cands4[Math.floor(r() * cands4.length)];
+          m2 = 1 + Math.floor(r() * Math.min(A1, B1, Y[(j2 * NK + c1) * ND + b], Y[(j2 * NK + c2) * ND + a]));
+          if (Y[(ii * NK + c1) * ND + b] + m2 > BMAX || Y[(ii * NK + c2) * ND + a] + m2 > BMAX || Y[(j2 * NK + c1) * ND + a] + m2 > BMAX || Y[(j2 * NK + c2) * ND + b] + m2 > BMAX) continue;
+          var loc4 = function () { return fc(ii, c1, a) + fc(ii, c1, b) + fc(ii, c2, a) + fc(ii, c2, b) + fc(j2, c1, a) + fc(j2, c1, b) + fc(j2, c2, a) + fc(j2, c2, b); };
+          before = loc4();
+          changeY(ii, c1, a, -m2); changeY(ii, c1, b, m2); changeY(ii, c2, b, -m2); changeY(ii, c2, a, m2);
+          changeY(j2, c1, b, -m2); changeY(j2, c1, a, m2); changeY(j2, c2, a, -m2); changeY(j2, c2, b, m2);
+          after = loc4(); dd = after - before;
+          if (dd <= 0 || r() < Math.exp(-dd / Temp)) { if (dd < 0) since = 0; }
+          else {
+            changeY(ii, c1, a, m2); changeY(ii, c1, b, -m2); changeY(ii, c2, b, m2); changeY(ii, c2, a, -m2);
+            changeY(j2, c1, b, m2); changeY(j2, c1, a, -m2); changeY(j2, c2, a, m2); changeY(j2, c2, b, -m2);
+          }
+        }
+      }
+      E1 = fullE1();
+      if (E1 !== 0) return { ok: false, errors: ['Penyebaran jam ke kelas belum menemukan solusi (sisa selisih ' + E1 + '). Coba tekan "Buat Jadwal" lagi / ubah seed, longgarkan batas minimal–maksimal jam per kolom, atau periksa jam per kelas dan JP guru (jam per kelas harus sudah mencakup semua hari, termasuk Sabtu).'] };
+      var cells = [], emptyCD2 = [], singles = 0; for (c = 0; c < NK; c++) emptyCD2.push(new Array(ND).fill(0));
+      for (c = 0; c < NK; c++) for (t = 0; t < ND; t++) {
+        for (i = 0; i < NG; i++) { var yv = Y[(i * NK + c) * ND + t]; if (yv <= 0) continue; if (yv < BMIN && !(yv === 1 && single[i])) singles++; for (var z = 0; z < yv; z++) cells.push({ i: i, c: c, t: t }); }
+        emptyCD2[c][t] = Y[(EI * NK + c) * ND + t];
+      }
+      return { ok: true, cells: cells, emptyCD: emptyCD2, singles: singles };
+    }
+
+    var ABres = null, cells, emptyCD, singlesAB = 0;
+    var PMV = 12;
+    var anyFix = G.some(function (g) { return g.hasFix; }), NOUT = o.outer || (anyFix ? 18 : 10);
+    for (var outer = 0; outer < NOUT; outer++) {
+      PEN1 = PEN1BASE * (outer < 4 ? 1 : outer < 7 ? 0.4 : 0.1); // bila gagal, aturan jam minimal dilonggarkan bertahap
+      PMV = PEN1BASE * (outer < 5 ? 3 : outer < 9 ? 1 : 0.3); // penalti blok pendek penyelesai matriks, dilonggarkan bertahap
+      ABres = (anyFix && outer >= 2) ? attemptMatrix() : attemptAB(); // jam per kelas dikunci: penyelesai matriks dipakai setelah 2 percobaan awal
+      if (ABres.ok) break;
+    }
+    if (!ABres.ok) return ABres;
+    cells = ABres.cells; emptyCD = ABres.emptyCD; singlesAB = ABres.singles;
+    var t, c, k;
+
+    /* ---------- TAHAP C: tempatkan ke jam ke-N tanpa bentrok ----------
+     * Untuk satu hari: graf kelas-guru dibuat K-reguler (K = jumlah jam hari itu) dengan simpul pengisi.
+     * Graf bipartit reguler selalu bisa dipecah menjadi K pasangan sempurna, sehingga memilih satu
+     * pasangan sempurna per jam TIDAK PERNAH buntu dan tiap guru paling banyak satu kelas per jam.
+     * Bobot pasangan dipakai agar jam satu guru di satu kelas berurutan (blok 2-3 jam). */
+    var grid = [];
+    var segOf = segs.map(function (a) { var m = [], p = 0; a.forEach(function (l, i) { for (var z = 0; z < l; z++) m[p++] = i; }); return m; });
+    var cellsByDay = []; for (t = 0; t < ND; t++) cellsByDay.push([]);
+    cells.forEach(function (ce) { cellsByDay[ce.t].push(ce); });
+    function rowCost(row, tt) {
+      var pos = {}, cost = 0, Kc = row.length;
+      for (var s2 = 0; s2 < Kc; s2++) { var v2 = row[s2]; if (v2 >= 0) (pos[v2] = pos[v2] || []).push(s2); }
+      for (var key in pos) {
+        var ps = pos[key], n = ps.length; if (n < 2) continue;
+        cost += (ps[n - 1] - ps[0] + 1 - n) * 4;
+        for (var s3 = ps[0]; s3 < ps[n - 1]; s3++) if (brk[tt][s3]) cost += 1;
+      }
+      return cost;
+    }
+    for (t = 0; t < ND; t++) {
+      var Kc = S[t], bestRows = null, bestCost = 1e18;
+      var dayTeachers = []; var tNode = {};
+      cellsByDay[t].forEach(function (ce) { if (tNode[ce.i] === undefined) { tNode[ce.i] = dayTeachers.length; dayTeachers.push(ce.i); } });
+      var nReal = dayTeachers.length, nEmpty = 0; for (c = 0; c < NK; c++) nEmpty += emptyCD[c][t];
+      var NR = nReal + nEmpty, N = Math.max(NK, NR);
+      if (NR < NK) return { ok: false, errors: ['Hari ke-' + (t + 1) + ': jumlah guru yang mengajar (' + nReal + ') lebih sedikit dari jumlah kelas (' + NK + '), tidak mungkin tanpa bentrok.'] };
+      var base0 = []; for (var l0 = 0; l0 < N; l0++) base0.push(new Int16Array(N));
+      cellsByDay[t].forEach(function (ce) { base0[ce.c][tNode[ce.i]]++; });
+      var en = nReal; for (c = 0; c < NK; c++) for (var z2 = 0; z2 < emptyCD[c][t]; z2++) base0[c][en++]++;
+      var degL = new Int16Array(N), degR = new Int16Array(N), x2, y2;
+      for (x2 = 0; x2 < N; x2++) for (y2 = 0; y2 < N; y2++) { degL[x2] += base0[x2][y2]; degR[y2] += base0[x2][y2]; }
+      var okPad = true;
+      for (x2 = 0; x2 < N && okPad; x2++) for (y2 = 0; y2 < N; y2++) {
+        var add = Math.min(Kc - degL[x2], Kc - degR[y2]);
+        if (add > 0) { base0[x2][y2] += add; degL[x2] += add; degR[y2] += add; }
+      }
+      for (x2 = 0; x2 < N; x2++) if (degL[x2] !== Kc || degR[x2] !== Kc) okPad = false;
+      if (!okPad) return { ok: false, errors: ['Hari ke-' + (t + 1) + ': pengisian graf penempatan jam gagal (periksa JP guru per hari).'] };
+      var attempts = o.colorTries || 24;
+      for (var at = 0; at < attempts; at++) {
+        var mult = base0.map(function (rw) { return Int16Array.from(rw); }), used2 = []; for (x2 = 0; x2 < N; x2++) used2.push(new Int16Array(N));
+        var rows = []; for (c = 0; c < NK; c++) rows.push(new Array(Kc).fill(-1));
+        var prev = new Int32Array(N).fill(-1), fail = false;
+        for (var sl = 0; sl < Kc; sl++) {
+          var segId = segOf[t][sl], left = 0; for (var z3 = sl; z3 < Kc && segOf[t][z3] === segId; z3++) left++;
+          var Wm = [];
+          for (x2 = 0; x2 < N; x2++) {
+            var wr = new Float64Array(N);
+            for (y2 = 0; y2 < N; y2++) {
+              if (mult[x2][y2] <= 0) { wr[y2] = -1e7; continue; }
+              var w = r() * (o.noise === undefined ? 6 : o.noise);
+              if (x2 < NK && y2 < nReal) {
+                var m = mult[x2][y2];
+                if (prev[x2] === y2) { w += (sl > 0 && segOf[t][sl - 1] === segId) ? 100 : 60; }
+                else {
+                  if (m >= 2) w += (m <= left) ? 30 : 6;
+                  if (used2[x2][y2] > 0) w -= 40;
+                }
+              }
+              wr[y2] = w;
+            }
+            Wm.push(wr);
+          }
+          var match = hungarianMax(Wm);
+          for (x2 = 0; x2 < N; x2++) {
+            y2 = match[x2];
+            if (mult[x2][y2] <= 0) { fail = true; break; }
+            mult[x2][y2]--; prev[x2] = (x2 < NK && y2 < nReal) ? y2 : -1;
+            if (x2 < NK) { rows[x2][sl] = y2 < nReal ? dayTeachers[y2] : -1; if (y2 < nReal) used2[x2][y2]++; }
+          }
+          if (fail) break;
+        }
+        if (fail) continue;
+        var tc = 0; rows.forEach(function (rw) { tc += rowCost(rw, t); });
+        if (tc < bestCost) { bestCost = tc; bestRows = rows; }
+        if (tc === 0) break;
+      }
+      if (!bestRows) return { ok: false, errors: ['Penempatan jam hari ke-' + (t + 1) + ' gagal.'] };
+      (function polish(rows) { // rantai Kempe: tukar dua kolom jam pada sekelompok kelas yang saling terkait guru
+        var HC = o.hcIter === undefined ? 40000 : o.hcIter, par = new Int32Array(NK), first = new Int32Array(NG);
+        function find(x) { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; }
+        for (var h = 0; h < HC; h++) {
+          var p = Math.floor(r() * Kc), q = Math.floor(r() * Kc);
+          if (p === q) continue;
+          var cc, v;
+          for (cc = 0; cc < NK; cc++) par[cc] = cc;
+          first.fill(-1);
+          for (cc = 0; cc < NK; cc++) {
+            v = rows[cc][p]; if (v >= 0) { if (first[v] < 0) first[v] = cc; else par[find(cc)] = find(first[v]); }
+            v = rows[cc][q]; if (v >= 0) { if (first[v] < 0) first[v] = cc; else par[find(cc)] = find(first[v]); }
+          }
+          var root = find(Math.floor(r() * NK)), comp = [];
+          for (cc = 0; cc < NK; cc++) if (find(cc) === root) comp.push(cc);
+          var before = 0, after = 0, k2;
+          for (k2 = 0; k2 < comp.length; k2++) before += rowCost(rows[comp[k2]], t);
+          for (k2 = 0; k2 < comp.length; k2++) { var rw = rows[comp[k2]], tmp = rw[p]; rw[p] = rw[q]; rw[q] = tmp; }
+          for (k2 = 0; k2 < comp.length; k2++) after += rowCost(rows[comp[k2]], t);
+          if (after > before) for (k2 = 0; k2 < comp.length; k2++) { var rw2 = rows[comp[k2]], tmp2 = rw2[p]; rw2[p] = rw2[q]; rw2[q] = tmp2; }
+        }
+      })(bestRows);
+      var g2 = []; for (var sl3 = 0; sl3 < Kc; sl3++) { var line = []; for (c = 0; c < NK; c++) line.push(bestRows[c][sl3]); g2.push(line); }
+      grid.push(g2);
+    }
+
+    /* ---------- guru piket (opsional) ---------- */
+    var piket = [], pc = new Array(NG).fill(0);
+    for (t = 0; t < ND; t++) {
+      piket.push([]);
+      for (var sl2 = 0; sl2 < S[t]; sl2++) {
+        var busy = {}; grid[t][sl2].forEach(function (v) { if (v >= 0) busy[v] = 1; });
+        var cands = []; G.forEach(function (g) { if (!busy[g.idx]) cands.push(g.idx); });
+        var ready = cands.filter(function (gi) { return G[gi].jp[t] > 0; });
+        if (ready.length) cands = ready;
+        shuffle(cands, r); cands.sort(function (a, b) { return pc[a] - pc[b]; });
+        var pick = o.piket && cands.length ? cands[0] : -1;
+        if (pick >= 0) pc[pick]++;
+        piket[t].push(pick);
+      }
+    }
+    return { ok: true, singleMapel: G.map(function (g, gi) { return singleOK[mi[gi]]; }), G: G, grid: grid, piket: piket, S: S, kelas: kelas, emptyCD: emptyCD, singles: singlesAB, minBlok: BMIN, maxBlok: BMAX, warn: warn };
+  }
+
+  /* pemeriksa independen: hitung ulang dari hasil, bukan dari proses pembuatnya */
+  function verify(res, o) {
+    var G = res.G, kelas = res.kelas, NK = kelas.length, ND = res.S.length, rep = { dibawahMin: 0, diatasMaks: 0, clash: [], cellKosong: 0, bedaJP: [], piketBentrok: 0, blokUtuh: 0, blokTotal: 0 };
+    var cnt = G.map(function () { return new Array(ND).fill(0); });
+    for (var t = 0; t < ND; t++) for (var s = 0; s < res.S[t]; s++) {
+      var seen = {};
+      for (var c = 0; c < NK; c++) {
+        var v = res.grid[t][s][c];
+        if (v < 0) { rep.cellKosong++; continue; }
+        cnt[v][t]++;
+        if (seen[v] !== undefined) rep.clash.push({ hari: t, jam: s + 1, kode: G[v].kode, kelas: [kelas[seen[v]], kelas[c]] });
+        seen[v] = c;
+      }
+      var pk = res.piket[t][s];
+      if (pk >= 0 && seen[pk] !== undefined) rep.piketBentrok++;
+    }
+    rep.bedaKelas = [];
+    G.forEach(function (g, gi) { if (!g.hasFix) return; for (var cc = 0; cc < NK; cc++) if (g.fix[cc] >= 0) { var n = 0; for (var tt = 0; tt < ND; tt++) for (var ss = 0; ss < res.S[tt]; ss++) if (res.grid[tt][ss][cc] === gi) n++; if (n !== g.fix[cc]) rep.bedaKelas.push({ kode: g.kode, kelas: kelas[cc], harap: g.fix[cc], dapat: n }); } });
+    rep.gradeLanggar = 0;
+    for (t = 0; t < ND; t++) for (s = 0; s < res.S[t]; s++) for (c = 0; c < NK; c++) { var vg = res.grid[t][s][c]; if (vg >= 0 && !G[vg].okc[c]) rep.gradeLanggar++; }
+    G.forEach(function (g, i) { for (var t2 = 0; t2 < ND; t2++) if (cnt[i][t2] !== g.jp[t2]) rep.bedaJP.push({ kode: g.kode, hari: t2, harap: g.jp[t2], dapat: cnt[i][t2] }); });
+    // kerapian blok
+    var segOf = o.segs.map(function (a) { var m = [], p = 0; a.forEach(function (l, i) { for (var z = 0; z < l; z++) m[p++] = i; }); return m; });
+    for (t = 0; t < ND; t++) for (c = 0; c < NK; c++) {
+      var pos = {};
+      for (s = 0; s < res.S[t]; s++) { var vv = res.grid[t][s][c]; if (vv >= 0) (pos[vv] = pos[vv] || []).push(s); }
+      for (var k in pos) {
+        var ps = pos[k];
+        if (ps.length < res.minBlok && !(ps.length === 1 && res.singleMapel && res.singleMapel[k])) rep.dibawahMin++;
+        if (ps.length > res.maxBlok) rep.diatasMaks++;
+        if (ps.length < 2) continue;
+        rep.blokTotal++;
+        var ok = ps[ps.length - 1] - ps[0] + 1 === ps.length; // berurutan (boleh melewati istirahat, seperti pada jadwal Excel)
+        if (ok) rep.blokUtuh++;
+      }
+    }
+    return rep;
+  }
+
+  return { generate: generate, verify: verify };
+})();
+
+
+</script>
+<script>
+/* ===== ANTARMUKA PEMBUAT JADWAL ===== */
+(function(){
+const DN=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const DEF_SLOTS=[6,7,7,7,5,0], DEF_SEGS=['2+2+2','3+2+2','3+2+2','3+2+2','2+3',''];
+const DEF_W={Senin:['07.30-08.10','08.10-08.50','09.10-09.50','09.50-10.30','11.00-11.40','11.40-12.20'],
+ Selasa:['07.20-08.00','08.00-08.40','08.40-09.20','09.45-10.25','10.25-11.05','11.55-12.35','12.35-13.15'],
+ Rabu:null,Kamis:null,Jumat:['07.40-08.20','08.20-09.00','09.20-10.00','10.00-10.40','10.40-11.20'],
+ Sabtu:['07.30-08.10','08.10-08.50','08.50-09.30','09.50-10.30','10.30-11.10','11.10-11.50','11.50-12.30']};
+DEF_W.Rabu=DEF_W.Kamis=DEF_W.Selasa;
+let GU=[],WK={},RES=null,CFG=null,SABTU_SRC='';
+const g=id=>document.getElementById(id);
+const note=(m,t)=>toast('gAlert',m,t||'success');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+
+g('gCfg').innerHTML=DN.map((d,i)=>`<div class="col-6 col-md-2"><label class="form-label small fw-semibold mb-0">${d}</label>
+ <div class="input-group input-group-sm"><input id="gSl${i}" type="number" min="${i===5?0:1}" max="12" class="form-control" value="${DEF_SLOTS[i]}" title="Jumlah jam${i===5?' (0 = tidak ada pelajaran)':''}"><input id="gSg${i}" class="form-control" value="${DEF_SEGS[i]}" title="Pembagian sesi antar istirahat"></div></div>`).join('');
+g('gSeed').value=Math.floor(Math.random()*9000)+1000;
+
+/* ---------- muat data ---------- */
+window.loadGen=function(){
+  g('gGuruBody').innerHTML='<tr><td colspan="12" class="text-center p-3">Memuat...</td></tr>';
+  let pending=2;
+  const done=()=>{if(--pending===0){autoSabtu();renderGuru()}};
+  google.script.run.withSuccessHandler(l=>{GU=(l||[]).map(x=>{
+    x.jp=(x.jp||[]).slice(0,6);while(x.jp.length<6)x.jp.push(0);
+    x.kelas=(x.kelas&&x.kelas.length)?x.kelas:KELAS.slice();x.kj=x.kj||{};return x});done()}).withFailureHandler(e=>{fail(e);done()}).getBebanGuru(T);
+  google.script.run.withSuccessHandler(rows=>{WK={};(rows||[]).forEach(x=>{WK[x.hari+'|'+x.jam]=x.waktu});JADWAL_ADMIN=rows||[];done()}).withFailureHandler(()=>done()).getJadwal(T);
+};
+/* Sabtu: jumlah JP guru diambil dari data yang diinput; bila kosong, dari jadwal aktif. Jumlah jam Sabtu juga otomatis. */
+function autoSabtu(){
+  const rows=(JADWAL_ADMIN||[]).filter(x=>x.hari==='Sabtu'&&x.kode),cnt={};
+  rows.forEach(x=>{const k=String(x.kode).toUpperCase();cnt[k]=(cnt[k]||0)+1});
+  let fromData=GU.some(u=>u.jp[5]>0),fromJadwal=false;
+  GU.forEach(u=>{if(!u.jp[5]&&cnt[u.kode.toUpperCase()]){u.jp[5]=cnt[u.kode.toUpperCase()];fromJadwal=true}});
+  const tot=sum(GU.map(u=>u.jp[5]));let sl=0;
+  if(rows.length)sl=Math.max(...rows.map(x=>+x.jam||0));
+  else if(tot>0)sl=Math.min(12,Math.ceil(tot/KELAS.length));
+  if(sl>0&&!(parseInt(g('gSl5').value,10)>0)){g('gSl5').value=sl;g('gSg5').value=String(sl)}
+  SABTU_SRC=!tot?'':(fromJadwal&&!fromData?'jadwal aktif':fromJadwal?'data guru + jadwal aktif':'data guru yang diinput');
+}
+function ringKelas(u){
+  const k=u.kelas,kj=u.kj||{};
+  if(!k||(k.length===KELAS.length&&!Object.keys(kj).length))return 'Semua kelas';
+  const out=[];
+  ['7','8','9'].forEach(gr=>{const all=KELAS.filter(c=>c[0]===gr),has=all.filter(c=>k.includes(c));
+    if(has.length===all.length&&!has.some(c=>kj[c]))out.push(gr+'A–'+gr+'H');
+    else has.forEach(c=>out.push(kj[c]?c+':'+kj[c]:c));});
+  return out.join(', ')||'Semua kelas';
+}
+function renderGuru(){
+  g('gGuruBody').innerHTML=GU.length?GU.map((u,i)=>`<tr data-i="${i}"><td>${i+1}</td><td><b>${esc(u.kode)}</b></td><td>${esc(u.nama)}</td>
+   <td><input class="form-control form-control-sm gm" value="${esc(u.mapel)}" placeholder="MAPEL"></td>
+   <td><button type="button" class="btn btn-outline-secondary btn-sm gkb text-start" style="max-width:260px;white-space:normal" title="Pilih kelas dan jam mengajar per kelas">${esc(ringKelas(u))}</button></td>
+   ${u.jp.map((v,k)=>`<td><input type="number" min="0" max="12" class="form-control form-control-sm gj" data-k="${k}" value="${v}"></td>`).join('')}
+   <td class="fw-bold text-center gt">${sum(u.jp)}</td></tr>`).join(''):'<tr><td colspan="12" class="text-center text-muted p-3">Belum ada guru pada Data Guru.</td></tr>';
+  g('gSabtuInfo').textContent=SABTU_SRC?'Kolom Sabtu terisi otomatis dari '+SABTU_SRC+'. Ubah bila perlu.':'';
+  ringkas();
+}
+g('gGuruBody').addEventListener('input',e=>{
+  const tr=e.target.closest('tr');if(!tr)return;const u=GU[+tr.dataset.i];
+  if(e.target.classList.contains('gm'))u.mapel=e.target.value.toUpperCase();
+  else if(e.target.classList.contains('gj'))u.jp[+e.target.dataset.k]=Math.max(0,Math.min(12,parseInt(e.target.value,10)||0));
+  tr.querySelector('.gt').textContent=sum(u.jp);ringkas();
+});
+
+/* ---------- dialog kelas + jam per kelas ---------- */
+g('gGuruBody').addEventListener('click',e=>{
+  const b=e.target.closest('.gkb');if(!b)return;
+  const tr=b.closest('tr'),u=GU[+tr.dataset.i],tot=sum(u.jp);
+  const cell=c=>`<div class="d-flex align-items-center gap-1 border rounded px-2 py-1"><label class="small m-0 text-nowrap"><input type="checkbox" class="gkc" value="${c}" ${u.kelas.includes(c)&&!(u.kelas.length===KELAS.length&&!Object.keys(u.kj).length&&false)?'checked':''}> ${c}</label><input type="number" min="1" max="40" class="form-control form-control-sm gkj" data-c="${c}" value="${u.kj[c]||''}" placeholder="jam" style="width:58px"></div>`;
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between align-items-center mb-2"><h6 class="m-0">Kelas dan jam mengajar · ${esc(u.kode)} ${esc(u.nama)}</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+  <p class="small text-muted mb-2">Centang kelas yang diajar. Isi kolom <b>jam</b> = jumlah jam mengajar per minggu di kelas itu (contoh 9A = 2). Jam yang dikosongkan dibagi otomatis. Total JP guru: <b>${tot}</b>.</p>
+  ${['7','8','9'].map(gr=>`<div class="mb-2"><div class="small fw-semibold mb-1">Kelas ${gr} <a href="#" class="ms-2 gtg" data-g="${gr}">pilih/lepas semua</a></div><div class="d-flex flex-wrap gap-2">${KELAS.filter(c=>c[0]===gr).map(cell).join('')}</div></div>`).join('')}
+  <div id="gkSum" class="small mt-2"></div>
+  <div class="d-flex gap-2 mt-3"><button class="btn btn-outline-secondary btn-sm" id="gkAll">Semua kelas</button><button class="btn btn-outline-secondary btn-sm" id="gkClr">Kosongkan jam</button><button class="btn btn-main btn-sm ms-auto" id="gkOk">Terapkan</button></div>`;
+  $('ov').classList.remove('hidden');
+  const box=$('ovBox'),upd=()=>{
+    const js=[...box.querySelectorAll('.gkj')].filter(x=>x.closest('div').querySelector('.gkc').checked&&(+x.value>0));
+    const s=sum(js.map(x=>+x.value)),nflex=[...box.querySelectorAll('.gkc:checked')].length-js.length;
+    g('gkSum').innerHTML=`Jam per kelas terisi: <b>${s}</b> dari ${tot} JP`+(s>tot?' <span class="text-danger">— melebihi total JP guru</span>':(nflex===0&&js.length&&s!==tot?' <span class="text-danger">— harus sama dengan total JP bila semua kelas terisi jam</span>':''));
+  };
+  box.oninput=ev=>{if(ev.target.classList.contains('gkj')&&+ev.target.value>0)ev.target.closest('div').querySelector('.gkc').checked=true;upd()};
+  box.onchange=upd;upd();
+  box.querySelectorAll('.gtg').forEach(a=>a.onclick=ev=>{ev.preventDefault();const cs=[...box.querySelectorAll('.gkc')].filter(x=>x.value[0]===a.dataset.g),on=cs.some(x=>!x.checked);cs.forEach(x=>x.checked=on);upd()});
+  g('gkAll').onclick=()=>{box.querySelectorAll('.gkc').forEach(x=>x.checked=true);upd()};
+  g('gkClr').onclick=()=>{box.querySelectorAll('.gkj').forEach(x=>x.value='');upd()};
+  g('gkOk').onclick=()=>{
+    const v=[...box.querySelectorAll('.gkc:checked')].map(x=>x.value);
+    if(!v.length)return alert('Pilih minimal satu kelas.');
+    const kj={};box.querySelectorAll('.gkj').forEach(x=>{if(v.includes(x.dataset.c)&&+x.value>0)kj[x.dataset.c]=Math.min(40,+x.value)});
+    u.kelas=v;u.kj=kj;b.textContent=ringKelas(u);$('ov').classList.add('hidden');};
+});
+
+/* ---------- pengaturan & ringkasan ---------- */
+function cfg(){
+  const slots=[],segs=[],act=[];
+  let mn=parseInt(g('gMin').value,10),mx=parseInt(g('gMax').value,10);
+  if(!(mn>=1&&mn<=4))throw new Error('Minimal jam per kolom harus 1–4.');
+  if(!(mx>=mn&&mx<=5))throw new Error('Maksimal jam per kolom harus ≥ minimal dan ≤ 5.');
+  for(let i=0;i<6;i++){
+    const n=parseInt(g('gSl'+i).value,10)||0;
+    if(!(n>=(i===5?0:1)&&n<=12))throw new Error('Jumlah jam '+DN[i]+' harus '+(i===5?'0':'1')+'–12.');
+    let sg=String(g('gSg'+i).value).split(/[^0-9]+/).filter(Boolean).map(Number);
+    if(!sg.length||sum(sg)!==n)sg=[n];
+    slots.push(n);segs.push(sg);if(n>0)act.push(i);
+  }
+  if(!act.length)throw new Error('Minimal satu hari harus punya jam pelajaran.');
+  return{slots,segs,act,mn,mx};
+}
+function ringkas(){
+  let c;try{c=cfg()}catch(e){g('gCek').innerHTML='<span class="text-danger">'+esc(e.message)+'</span>';return}
+  const nK=KELAS.length;let h='<div class="d-flex flex-wrap gap-2">',warn=[];
+  DN.forEach((d,t)=>{
+    const sup=GU.reduce((a,u)=>a+u.jp[t],0),cap=nK*c.slots[t],sel=cap-sup;
+    if(!c.slots[t]){if(sup>0){h+=`<span class="bdg sA">${d}: ${sup} JP, jam ${d} = 0</span>`;warn.push('Ada JP '+d+' tetapi jumlah jam '+d+' = 0 (isi jumlah jam '+d+')')}return}
+    h+=`<span class="bdg ${sel<0?'sA':sel===0?'sH':'sS'}">${d}: ${sup}/${cap}${sel>0?' (kosong '+sel+')':sel<0?' (lebih '+(-sel)+')':' ✓'}</span>`;
+    GU.forEach(u=>{if(u.jp[t]>c.slots[t])warn.push(u.kode+' '+d+' '+u.jp[t]+' JP > '+c.slots[t]+' jam')});
+  });
+  GU.forEach(u=>{if(sum(u.jp)>0&&!u.mapel.trim())warn.push(u.kode+' belum punya mapel')});
+  g('gCek').innerHTML=h+'</div>'+(warn.length?'<div class="text-danger small mt-1">⚠ '+esc(warn.slice(0,8).join(' · '))+(warn.length>8?' …':'')+'</div>':'');
+}
+for(let i=0;i<6;i++)g('gSl'+i).addEventListener('input',ringkas);
+
+/* ---------- simpan data guru, tempel, ambil dari jadwal aktif ---------- */
+window.genSimpanGuru=function(){
+  const b=g('gBtnSimpanGuru');b.disabled=true;
+  google.script.run.withSuccessHandler(r=>{b.disabled=false;note(r.message,r.success?'success':'danger')}).withFailureHandler(e=>{b.disabled=false;note(e.message,'danger')}).simpanBebanGuru(T,GU);
+};
+window.genTempel=function(){
+  $('ovBox').innerHTML=`<div class="d-flex justify-content-between align-items-center mb-2"><h6 class="m-0">Tempel dari Excel (sheet DATA GURU)</h6><button class="btn-close" onclick="$('ov').classList.add('hidden')"></button></div>
+  <p class="small text-muted">Salin baris tabel DATA GURU (kode, nama, mata pelajaran, JP Senin–Sabtu), lalu tempel di sini. Guru dicocokkan lewat kode (Username).</p>
+  <textarea id="gPaste" class="form-control" rows="9" placeholder="1&#9;AI&#9;Dra. ANDRY ISWELIYAH&#9;MATEMATIKA&#9;0&#9;0&#9;0&#9;0&#9;0&#9;0..."></textarea>
+  <div id="gPasteInfo" class="small mt-2"></div>
+  <button class="btn btn-main w-100 mt-2" id="gPasteGo">Terapkan ke tabel</button>`;
+  $('ov').classList.remove('hidden');
+  g('gPasteGo').onclick=()=>{
+    const map={};GU.forEach(u=>map[u.kode.toUpperCase()]=u);let n=0,skip=0;
+    g('gPaste').value.split(/\r?\n/).forEach(line=>{
+      const c=line.split('\t').map(x=>x.trim());
+      const k=c.findIndex(x=>map[x.toUpperCase()]);if(k<0){if(line.trim())skip++;return}
+      let j=-1;for(let z=k+1;z<c.length;z++)if(c[z]!==''&&/^\d+$/.test(c[z])){j=z;break}
+      if(j<0)return;
+      const u=map[c[k].toUpperCase()];u.mapel=(c[j-1]||'').toUpperCase();
+      for(let d=0;d<6;d++)if(j+d<c.length&&/^\d+$/.test(c[j+d]))u.jp[d]=Math.max(0,Math.min(12,parseInt(c[j+d],10)));
+      n++;
+    });
+    if(!n){g('gPasteInfo').innerHTML='<span class="text-danger">Tidak ada baris yang cocok dengan kode guru.</span>';return}
+    autoSabtu();renderGuru();$('ov').classList.add('hidden');
+    note(n+' guru diterapkan'+(skip?' ('+skip+' baris dilewati)':'')+'. Klik "Simpan ke Data Guru" agar tersimpan permanen.');
+  };
+};
+window.genDariJadwal=function(){
+  const rows=JADWAL_ADMIN||[];
+  if(!rows.length)return note('Jadwal aktif kosong / belum dimuat.','danger');
+  if(!confirm('Isi JP per hari (Senin–Sabtu), kelas, dan jam mengajar per kelas semua guru dari jadwal aktif?\nData yang sudah diisi pada tabel akan ditimpa untuk guru yang ada di jadwal aktif.'))return;
+  const by={};
+  rows.forEach(x=>{if(!x.kode)return;const k=String(x.kode).toUpperCase(),o=by[k]=by[k]||{jp:[0,0,0,0,0,0],kj:{}};const d=DN.indexOf(x.hari);if(d>=0)o.jp[d]++;o.kj[x.kelas]=(o.kj[x.kelas]||0)+1});
+  let n=0;
+  GU.forEach(u=>{const o=by[u.kode.toUpperCase()];if(!o)return;u.jp=o.jp;u.kelas=Object.keys(o.kj).sort();u.kj=Object.assign({},o.kj);n++});
+  const mxS=Math.max(0,...rows.filter(x=>x.hari==='Sabtu').map(x=>+x.jam||0));
+  if(mxS>0){g('gSl5').value=mxS;g('gSg5').value=String(mxS)}
+  SABTU_SRC='jadwal aktif';renderGuru();
+  note(n+' guru diisi dari jadwal aktif. Klik "Simpan ke Data Guru" agar tersimpan permanen.');
+};
+
+/* ---------- buat jadwal ---------- */
+window.genAcak=function(){g('gSeed').value=Math.floor(Math.random()*90000)+1000};
+window.genBuat=function(){
+  let c;try{c=cfg()}catch(e){return note(e.message,'danger')}
+  const lost=DN.filter((d,i)=>!c.slots[i]&&GU.some(u=>u.jp[i]>0));
+  if(lost.length)return note('Ada JP guru pada '+lost.join(', ')+' tetapi jumlah jam hari itu 0. Isi jumlah jam atau kosongkan JP-nya.','danger');
+  const b=g('gBtnBuat');b.disabled=true;b.innerHTML='<span class="spinner-border spinner-border-sm"></span> Menyusun jadwal...';
+  g('gHasil').innerHTML='';
+  setTimeout(()=>{
+    let res;
+    try{
+      res=JG.generate({hari:c.act.map(i=>DN[i]),guru:GU.map(u=>({kode:u.kode,nama:u.nama,mapel:u.mapel,jp:c.act.map(i=>u.jp[i]),cls:u.kelas,kj:u.kj})),kelas:KELAS,slots:c.act.map(i=>c.slots[i]),segs:c.act.map(i=>c.segs[i]),piket:false,minBlok:c.mn,maxBlok:c.mx,seed:parseInt(g('gSeed').value,10)||1});
+    }catch(e){res={ok:false,errors:['Terjadi kesalahan: '+e.message]}}
+    b.disabled=false;b.innerHTML='⚙️ Buat Jadwal';
+    if(!res.ok){RES=null;g('gHasil').innerHTML='<div class="alert alert-danger"><b>Jadwal belum bisa dibuat:</b><ul class="mb-0">'+res.errors.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';return}
+    CFG=c;RES=res;RES.act=c.act;RES.rep=JG.verify(res,{segs:c.segs.filter((_,i)=>c.act.includes(i)),minBlok:c.mn,maxBlok:c.mx});tampil();
+  },60);
+};
+const dayName=t=>DN[RES.act[t]];
+const waktu=(t,s)=>{const d=dayName(t);return WK[d+'|'+(s+1)]||(DEF_W[d]&&DEF_W[d][s])||('Jam ke-'+(s+1))};
+function tampil(){
+  const r=RES,rep=r.rep,G=r.G,fixed=G.some(x=>x.hasFix);
+  const ok=!rep.clash.length&&!rep.bedaJP.length&&!rep.gradeLanggar&&!rep.diatasMaks&&!(rep.bedaKelas&&rep.bedaKelas.length);
+  const pct=rep.blokTotal?Math.round(100*rep.blokUtuh/rep.blokTotal):100;
+  const chip=(good,t)=>`<span class="bdg ${good?'sH':'sA'} me-1">${good?'✓':'✗'} ${t}</span>`;
+  let h=`<div class="mb-2">${chip(!rep.clash.length,'Bentrok guru pada baris yang sama: '+rep.clash.length)}${chip(!rep.bedaJP.length,'Jumlah kode guru per hari sesuai Data Guru'+(rep.bedaJP.length?' ('+rep.bedaJP.length+' selisih)':''))}
+   <span class="bdg ${rep.cellKosong?'sS':'sH'} me-1">Jam kosong: ${rep.cellKosong}</span>${chip(!rep.gradeLanggar,'Guru hanya di kelas yang dipilih')}${fixed?chip(!rep.bedaKelas.length,'Jam mengajar per kelas sesuai input'):''}${chip(!rep.diatasMaks,'Maksimal '+r.maxBlok+' jam per kolom')}
+   <span class="bdg sI">Blok jam berurutan: ${pct}%</span>${rep.dibawahMin?`<span class="bdg sS ms-1" title="Kolom dengan jam kurang dari minimal ${r.minBlok}; tak terhindarkan karena jumlah jam guru per hari, jam kelas ganjil, atau jam per kelas yang diinput">Di bawah minimal ${r.minBlok} jam: ${rep.dibawahMin}</span>`:`<span class="bdg sH ms-1">✓ Minimal ${r.minBlok} jam per kolom</span>`}</div>`;
+  h+=`<div class="d-flex flex-wrap gap-2 align-items-center mb-2 no-print">
+   <button class="btn btn-main btn-sm" ${ok?'':'disabled'} onclick="genSimpanJadwal()">💾 Simpan sebagai Jadwal Aktif</button>
+   <button class="btn btn-success btn-sm" onclick="genCSV()">⬇ Unduh Excel (CSV)</button>
+   <button class="btn btn-outline-secondary btn-sm" onclick="genBuat()">↻ Susun ulang (seed baru)</button>
+   <input id="gSorot" class="form-control form-control-sm" style="max-width:150px" placeholder="Sorot kode guru"></div>`;
+  h+=`<div class="gen-wrap"><table class="gen-sheet"><thead><tr><th rowspan="2">HARI</th><th rowspan="2">WAKTU</th><th rowspan="2">Jam</th><th colspan="8" class="v7">VII</th><th colspan="8" class="v8">VIII</th><th colspan="8" class="v9">IX</th></tr><tr>${KELAS.map(k=>`<th class="v${k[0]}">${k}</th>`).join('')}</tr></thead><tbody>`;
+  r.grid.forEach((day,t)=>day.forEach((line,s)=>{
+    h+=`<tr${s===0?' class="ds"':''}>${s===0?`<td class="dc" rowspan="${day.length}">${dayName(t).toUpperCase()}</td>`:''}<td>${esc(waktu(t,s))}</td><td>${s+1}</td>`+
+      line.map((v,c)=>`<td class="v${KELAS[c][0]}" ${v>=0?`data-k="${esc(G[v].kode)}" title="${esc(G[v].nama)} · ${esc(G[v].mapel)}"`:''}>${v>=0?esc(G[v].kode):''}</td>`).join('')+'</tr>';
+  }));
+  h+='</tbody></table></div><div class="small text-muted mt-2">Aturan: satu kode guru hanya sekali pada setiap baris (hari + jam); guru hanya muncul di kelas yang dipilih dengan jam per kelas sesuai input; jumlah kemunculan satu kode pada satu kolom kelas per hari dibatasi minimal–maksimal. Jumlah kemunculan tiap kode per hari mengikuti Data Guru. Waktu mengikuti jadwal aktif bila ada, selain itu jam standar.</div>';
+  g('gHasil').innerHTML=h;
+  g('gSorot').addEventListener('input',e=>{const q=e.target.value.trim().toUpperCase();g('gHasil').querySelectorAll('td[data-k]').forEach(td=>td.classList.toggle('hl',!!q&&td.dataset.k.toUpperCase()===q))});
+}
+function barisDB(){
+  const r=RES,G=r.G,out=[];
+  r.grid.forEach((day,t)=>day.forEach((line,s)=>{
+    line.forEach((v,c)=>{if(v>=0)out.push({hari:dayName(t),waktu:waktu(t,s),jam:s+1,piket:'',kelas:KELAS[c],kode:G[v].kode})});
+  }));
+  return out;
+}
+window.genSimpanJadwal=function(){
+  if(!RES)return;const rows=barisDB();
+  if(!confirm('Ganti SELURUH jadwal pelajaran aktif dengan jadwal baru ini ('+rows.length+' baris)?\n\nJadwal lama dicadangkan otomatis pada sheet Jadwal_Backup_… di spreadsheet.'))return;
+  g('gHasil').insertAdjacentHTML('afterbegin','<div id="gSaving" class="alert alert-info">Menyimpan ke database…</div>');
+  google.script.run.withSuccessHandler(r=>{const s=g('gSaving');if(s)s.remove();note(r.message,r.success?'success':'danger');
+    if(r.success){showOk();google.script.run.withSuccessHandler(j=>{JADWAL=j||[];JADWAL_ADMIN=JADWAL;autoGuru()}).getJadwal(T)}})
+   .withFailureHandler(e=>{const s=g('gSaving');if(s)s.remove();note(e.message,'danger')}).simpanJadwalMassal(T,rows);
+};
+window.genCSV=function(){
+  if(!RES)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',G=RES.G;
+  const L=[['HARI','WAKTU','JAM KE'].concat(KELAS)];
+  RES.grid.forEach((day,t)=>day.forEach((line,s)=>{L.push([dayName(t),waktu(t,s),s+1].concat(line.map(v=>v>=0?G[v].kode:'')))}));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='jadwal_kbm_baru.csv';a.click();
+};
+window.genCekAktif=function(){
+  const rows=JADWAL_ADMIN||[],seen={},bad=[];
+  rows.forEach(x=>{const k=x.hari+'|'+x.jam+'|'+String(x.kode).toUpperCase();if(!x.kode)return;(seen[k]=seen[k]||[]).push(x.kelas)});
+  Object.keys(seen).forEach(k=>{if(seen[k].length>1){const p=k.split('|');bad.push(p[2]+' · '+p[0]+' jam '+p[1]+' → kelas '+seen[k].join(', '))}});
+  if(!rows.length)return note('Jadwal aktif belum dimuat / kosong.','danger');
+  note(bad.length?'Ditemukan '+bad.length+' bentrok pada jadwal aktif: '+bad.slice(0,6).join(' | '):'Jadwal aktif ('+rows.length+' baris) bebas bentrok guru.',bad.length?'danger':'success');
+};
+})();
+
+</script>
 </body>
 </html>
